@@ -1447,9 +1447,10 @@ function fitField(){
 function makeBoard(){
  let nx=touchUI&&W>=540?(W>720?19:15):W>510?23:W>350?19:W>260?15:11,ny=W>510?15:W>350?15:W>260?15:17;
  let x=floor(nx/3),y=floor(ny/2),start={x,y,face:1};
- let runner={x:x+max(3,floor(nx*.24)),y,v:0,face:1};
+ let runner=null;
  board={nx,ny,team:[start],from:[start],runner,prev:runner,score:0,dir:0,steps:0,queue:[],elapsed:0,flight:level===2?.46:0,travel:1,
   hold:0,flash:0,hit:null,phase:0,ready:true,done:false,reason:'',fresh:false};
+ spawn();board.flight=level===2?.46:0;
  fitField()
 }
 const moves=[[1,0],[0,1],[-1,0],[0,-1]];
@@ -1458,15 +1459,12 @@ const inside=p=>p.x>=0&&p.x<board.nx&&p.y>=0&&p.y<board.ny;
 const dist=(a,b)=>abs(a.x-b.x)+abs(a.y-b.y);
 function shift(p,d){let [x,y]=moves[d];return {...p,x:p.x+x,y:p.y+y,face:x||p.face,trail:d}}
 function spawn(){
- let g=board,head=g.team[0],free=[],valid=[];
+ let g=board,head=g.team[0],choices=[];
  for(let x=0;x<g.nx;x++)for(let y=0;y<g.ny;y++){
   let p={x,y,v:(g.score+floor(Math.random()*4))%5,face:x<head.x?-1:1};
   if(g.team.some(q=>same(q,p)))continue;
-  free.push(p);
-  let d=dist(head,p);
-  if(d>=5&&d<=13&&x&&y&&x<g.nx-1&&y<g.ny-1)valid.push(p)
+  choices.push(p)
  }
- let choices=valid.length?valid:free;
  if(!choices.length){endGame('ПОЛЕ ЗАПОВНЕНО');return}
  g.prev=g.runner=choices[floor(Math.random()*choices.length)];g.flight=0;
 }
