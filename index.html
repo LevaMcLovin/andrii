@@ -153,6 +153,26 @@ body.playing>main,body.playing>header,body.playing>#decor{display:none}
  .pbar{min-height:42px;padding:0 8px}.pbar button,.pbar .square{min-height:40px}
  .tools span{display:none}
 }
+#shop svg,#wallet svg,#volIcon svg{width:21px;height:21px;flex:none}
+#shop svg{color:#baa3ff}
+#shop,#wallet,.volumeBox,#volIcon,.purse>div,.soon{display:flex;align-items:center;gap:8px}
+#wallet{background:#292745;color:white;border:1px solid #514775;border-radius:12px;padding:0 10px;height:37px;font-variant-numeric:tabular-nums}
+#wallet svg:last-child{color:#ccbaff;border-left:1px solid #56516f;padding-left:7px;width:26px}
+.volumeBox{color:#dad9f8;font-size:13px;font-variant-numeric:tabular-nums}
+#percent{width:36px;text-align:right}
+#loud{width:clamp(72px,10vw,150px);height:36px;cursor:pointer;accent-color:#b79aff;touch-action:none;margin:0}
+.purse>div{padding:12px 0;border-top:1px solid #393653;gap:14px;font-weight:600;font-size:15px}
+.purse svg{width:36px;height:36px;flex:none}
+.purse strong{margin-left:auto;color:#fff4c1;font-size:21px}
+.purse small,.soon small{color:#c1bddb;font-weight:400;line-height:1.5}
+.soon{margin-top:12px;border:1px dashed #5d5780;border-radius:14px;padding:20px 12px;text-align:center;flex-direction:column;background:#19182c}
+.soon small{max-width:300px}
+@media(max-width:920px){.tools span,.pbar #now{display:none}.pbar #back span{display:none}.pbar .pTools{margin-left:auto}.volumeBox{margin-right:auto}}
+@media(max-width:540px){.pbar .pTools,.volumeBox,#wallet{gap:4px}#wallet{padding:0 6px}#loud{width:clamp(60px,19vw,104px)}#volIcon svg{width:16px}#percent{font-size:11px;width:30px}.pbar{padding-inline:4px;gap:3px}.tools{gap:10px}}
+@media(max-width:395px){#percent{display:none}#wallet svg:last-child{width:20px;padding-left:4px}.pbar .pTools{gap:2px}#wallet{padding:0 4px;font-size:13px}.pbar .square,#back{min-width:36px!important;width:36px}}
+@media(max-width:340px){#volIcon{display:none}.pbar .pTools{margin-left:0}}
+
+svg[shape-rendering]{stroke:none}.soon svg{width:46px;height:46px;color:#bcafff;fill:#373059}@media(min-width:921px) and (max-width:1100px){.tools span{display:none}}
 </style>
 </head>
 <body>
@@ -160,7 +180,7 @@ body.playing>main,body.playing>header,body.playing>#decor{display:none}
 <noscript><div style="padding:20px">Для гри потрібен JavaScript. Збережи файл і відкрий його в браузері, який підтримує локальні HTML-файли.</div></noscript><header><div class="wrap bar">
 <a class="brand" aria-label="GameON — усі ігри" href="#all"><svg viewBox="0 0 22 18" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h2v2H4zm12 0h2v2h-2zM6 2h2v2H6zm8 0h2v2h-2zM4 4h14v2h2v2h2v7h-2v-4h-2v4H4v-4H2v4H0V8h2V6h2zM4 15h3v2H3v-2zm11 0h4v2h-4z"/><path fill="#171329" d="M5 8h3v3H5zm9 0h3v3h-3zM9 13h4v2H9z"/></svg><canvas class="pixel" id="word" aria-hidden="true"></canvas></a>
 <nav class="tabs" aria-label="Колекція"><button id="all" class="active" data-icon="grid">Усі ігри</button><button id="fav" data-icon="heart">Обране</button></nav>
-<div class="tools"><button id="records" data-icon="cup" aria-label="Рекорди"><span>Рекорди</span></button><button class="square" id="sound"></button></div>
+<div class="tools"><button id="shop" title="Магазин скінів" aria-label="Магазин скінів"></button><button id="records" data-icon="cup" aria-label="Рекорди"><span>Рекорди</span></button><button class="square" id="sound"></button></div>
 </div></header>
 <main class="wrap">
 <div class="row"><h1><span id="heading">Моя колекція</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 7h4v6h4v3h5v4h-5v3h-4v6H9v-6H5v-3H0v-4h5v-3h4zm15-6h3v4h4v3h-4v4h-3V8h-4V5h4z"/><path fill="#ac8eff" d="M24 22h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg></h1>
@@ -168,7 +188,7 @@ body.playing>main,body.playing>header,body.playing>#decor{display:none}
 <section id="list" aria-label="Ігри"></section>
 </main>
 <dialog id="pop" aria-labelledby="popTitle"><div class="row"><h3 id="popTitle"></h3><button class="square" id="close" data-icon="close" aria-label="Закрити"></button></div><div id="details"></div></dialog>
-<section id="player" aria-label="Гра" hidden><div class="pbar"><button id="back" data-icon="back" aria-label="До колекції"><span>До колекції</span></button><b id="now"></b><div class="pTools"><button id="menu" aria-label="Меню гри" title="Меню гри" class="square" data-icon="menu"></button><button id="expand" aria-label="На весь екран" title="На весь екран" class="square" data-icon="expand"></button></div></div><div id="mount"></div></section>
+<section id="player" aria-label="Гра" hidden><div class="pbar"><button id="back" data-icon="back" aria-label="До колекції"><span>До колекції</span></button><b id="now"></b><label class="volumeBox"><span id="volIcon"></span><input type="range" min="0" max="100" step="1" id="loud" aria-label="Гучність гри"><span id="percent"></span></label><div class="pTools"><button id="wallet"></button><button id="menu" aria-label="Меню гри" title="Меню гри" class="square" data-icon="menu"></button><button id="expand" aria-label="На весь екран" title="На весь екран" class="square" data-icon="expand"></button></div></div><div id="mount"></div></section>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -279,6 +299,38 @@ function how(g,b){
  $('details').querySelector('button').onclick=()=>{pop.close();launch(g,b)}
 }
 $('records').onclick=()=>show('Мої рекорди',games.map(g=>'<p>'+g.title+'</p>'+difficulty.map((v,i)=>'<div class="entry">'+ico('cup')+'<div>Рівень '+(i+1)+'<br><small>'+v.text+'</small></div><b class="points">'+points(g,i+1)+'</b></div>').join('')).join(''));
+const rewards=[
+ ['Батончик «Джек»',['............','............','111111111111','123333333321','124444454421','124444454421','124454454421','124455554421','126666666621','111111111111','............','............'],['','#401736','#ffae29','#ff9364','#e6243b','#fffaab','#a71533']],
+ ['Золота монета',['....1111....','..11222211..','.1223333221.','.1234444321.','123445544321','123435543321','123445544321','123445544321','.1234444321.','.1123333221.','..11222211..','....1111....'],['','#733609','#ffdc42','#bc620e','#ffac18','#fff9ab']],
+ ['Блакитний діамант',['............','..11111111..','.1255223321.','123552233421','155555332221','.123322341..','..1232341...','...12241....','....121.....','.....1......','............','............'],['','#103568','#66edff','#0fbaff','#3766eb','#eeffff']]
+];
+const jewel=n=>{
+ const [name,map,pal]=rewards[n-1];
+ return '<svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges">'+map.map((line,y)=>[...line].map((k,x)=>pal[k]?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+pal[k]+'"/>':'').join('')).join('')+'</svg>'
+};
+const balance=n=>{let v=+get('dnipro.wallet.'+n,0);return Number.isSafeInteger(v)&&v>0?v:0};
+const wallet=n=>{
+ const b=$('wallet'),v=balance(n);
+ b.innerHTML=jewel(n)+'<strong>'+v+'</strong>'+bag;
+ b.title='Магазин скінів · '+rewards[n-1][0]+' × '+v;
+ b.setAttribute('aria-label',b.title);
+};
+const bag='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l1 13H3zM8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+$('shop').innerHTML=bag+'<span>Магазин</span>';
+$('shop').onclick=$('wallet').onclick=()=>{
+ frame?.shopPause();
+ show('Магазин скінів','<div class="purse">'+rewards.map(([name],i)=>'<div>'+jewel(i+1)+'<div><small>Рівень '+(i+1)+'</small><br>'+name+'</div><strong>'+balance(i+1)+'</strong></div>').join('')+'</div><div class="soon"><svg viewBox="0 0 32 32" width="50" height="50" fill="#343954" stroke="#beb4ff" stroke-width="2"><path d="M11 4L2 9l4 8 3-2v13h14V15l3 2 4-8-9-5a5 5 0 0 1-10 0z"/></svg><b>Скіни з’являться згодом</b><small>За кожного спійманого втікача ти отримуєш одну нагороду свого рівня.</small></div>')
+};
+pop.onclose=()=>frame?.shopReturn();
+let loud=Math.min(100,Math.max(1,Number(get('gameon.volume',70))||70));
+const slider=$('loud');
+function showVolume(){
+ slider.value=muted?0:loud;
+ $('percent').textContent=slider.value+'%';
+ $('volIcon').innerHTML=ico(muted?'off':'on')
+}
+showVolume();
+
 function openChase(host,session){
  'use strict';
  host.innerHTML="<div tabindex=\"-1\" id=\"game\" aria-label=\"Потужна мобілізіція\">\n<canvas id=\"view\" role=\"img\" aria-label=\"Піксельна гра. Наздоганяй утікачів, оминай краї поля та власну колону. Керуй стрілками, WASD або свайпами.\"></canvas>\n<div id=\"readout\" role=\"status\" aria-live=\"polite\"></div>\n</div>";
@@ -653,10 +705,15 @@ function runner(kind,variant,frame){
  let [deep,dark,mid,lit,under,pd,pm,pl]=uniforms[kind]||cloths[v];
  let camo='#303c2d',sand='#b2ae61',sole=lead?'#12182b':army?'#29262c':'#effdff',black='#1c1932';
  let img=layer(34,39,()=>{
-  let step=frame%8,lift=[2,1,0,0,2,1,0,0][step];
+  let standing=civil&&frame===8,step=standing?2:frame%8,lift=[2,1,0,0,2,1,0,0][step];
   function limb(a,b,d,e,s,color){segment(a-floor(s/2),b-floor(s/2),d-floor(s/2),e-floor(s/2),color,s)}
   function leg(index){
    let back=index===1;
+   if(standing){
+    let x=back?17:10;
+    bevel(x,22,6,13,1,black);box(x+1,23,4,11,back?pd:pm);box(x+1,25,1,7,back?pm:pl);
+    row(x+1,30,4,pd);bevel(x-1,33,8,5,1,black);box(x,34,5,2,'#c62b44');dot(x+5,35,'#ff785a');row(x,36,6,sole);return
+   }
    let [kx,ky,tx,ty]=gait[step][index];
    let tone=back?pd:pm;
    limb(14,23-lift,kx,ky-lift,5,black);limb(kx,ky-lift,tx,ty-lift,5,black);
@@ -669,7 +726,7 @@ function runner(kind,variant,frame){
   function arm(back){
    let p=cos(step*.79)*(back?1:-1), x=back?18:13,y=17-lift;
    let ex=x+round(p*6)-1,ey=y+5-round(abs(p)*2),fx=ex+round(2+p*3),fy=ey-round(3*p)-1;
-   limb(x,y,ex,ey,6,black);limb(ex,ey,fx,fy,5,black);
+   if(standing){x=back?20:11;ex=back?22:10;ey=21;fx=ex;fy=26}limb(x,y,ex,ey,6,black);limb(ex,ey,fx,fy,5,black);
    limb(x,y,ex,ey,4,back?deep:mid);limb(ex,ey,fx,fy,3,back?dark:mid);
    if(!back){limb(x,y-1,ex,ey-1,1,lit);box(ex-1,ey,2,1,dark);
     if(army){box(x-2,y,3,2,'#257cce');row(x-2,y+1,3,'#ffdf30');box(ex-1,ey-1,2,2,camo)}
@@ -887,9 +944,54 @@ function drawHero(f,x,y,s,d){
  draw(art,x-w*.5,y-h+1,w,h)
 }
 
+function vertical(kind,v,frame,dir){
+ const key=['vertical',kind,v,frame,dir].join(':');
+ if(avatarCache.has(key))return avatarCache.get(key);
+ const army=kind==='soldier',back=dir===3,k='#19172c',hair=hairsets[v%5];
+ const [skin,shade,rose]=skins[v%3],[deep,dark,mid,lit,under,pd,pm,pl]=uniforms[kind]||cloths[v%5];
+ const img=layer(34,39,()=>{
+  let swing=[0,2,4,3,0,-2,-4,-3][frame%8],bob=abs(swing)>2?-1:0;
+  for(let d of [-1,1]){
+   let stride=swing*d,x=17+4*d,y=34-max(0,stride);
+   bevel(x-3,22+bob,7,y-20-bob,1,k);box(x-2,24+bob,5,y-24-bob,pm);
+   box(x-2,25+bob,1,y-26-bob,pl);row(x-2,y-3,5,pd);
+   bevel(x-4,y-2,8,6,1,k);box(x-3,y-1,6,3,army?'#544232':'#da3447');
+   row(x-3,y+2,6,army?'#312934':WHITE);
+   row(x-2,y,4,back&&stride>0?'#27253d':army?'#a9874d':'#ff9978');
+   let ax=17+9*d,ay=23+round(stride*.7)+bob;
+   bevel(ax-3,15+bob,7,ay-12-bob,2,k);box(ax-2,17+bob,5,ay-16-bob,dark);
+   box(ax-1,17+bob,3,ay-17-bob,mid);
+   bevel(ax-2,ay,5,5,1,k);box(ax-1,ay+1,3,3,shade);row(ax-1,ay+1,3,skin);
+  }
+  c.save();c.translate(0,bob);
+  bevel(9,14,16,12,2,k);box(10,16,14,8,dark);box(12,16,10,7,mid);row(11,23,12,deep);
+  if(army){
+   box(6,18,4,2,'#4277e7');row(6,19,4,GOLD);
+   if(back){bevel(11,15,12,10,2,k);box(12,16,10,7,deep);box(13,17,8,5,dark);row(13,18,8,lit);box(16,19,2,2,'#ccc178')}
+   else{for(let x of [11,19]){box(x,16,4,8,deep);box(x,19,4,3,dark);row(x,19,4,lit)}row(15,23,4,GOLD)}
+  }else if(back){bevel(11,15,12,6,2,dark);row(13,19,8,deep);row(12,17,10,lit)}
+  else{box(14,16,1,5,WHITE);box(19,16,1,4,WHITE);row(14,22,6,dark)}
+  bevel(9,3,16,14,3,k);box(10,7,14,7,back?hair[1]:shade);box(12,13,10,3,back?hair[0]:shade);
+  if(!back){
+   box(11,7,12,7,skin);box(13,10,2,3,k);box(19,10,2,3,k);row(16,14,3,rose);
+   row(12,9,3,hair[0]);row(19,9,3,hair[0]);
+  }else{box(11,10,12,3,hair[0]);row(14,15,6,rose)}
+  if(army){
+   bevel(8,1,18,9,3,k);box(9,4,16,5,dark);box(11,2,12,5,mid);
+   row(12,3,8,lit);box(18,4,4,2,deep);box(12,6,3,2,dark);
+   row(9,8,16,deep);row(11,8,12,lit);if(back)box(10,9,14,2,dark)
+  }else{
+   bevel(9,2,16,7,2,hair[0]);box(10,4,14,3,hair[1]);row(12,3,9,hair[2]);row(11,5,5,hair[2]);box(13,7,4,2,hair[1]);
+   if(back){box(10,7,14,4,hair[1]);row(12,9,6,hair[2])}
+  }
+  c.restore()
+ });
+ avatarCache.set(key,img);return img
+}
+
 function person(kind,v,frame,x,y,s,left=false,dir=0){
  if(kind==="lead"){drawHero(frame,x,y,s,dir);return}
- let img=runner(kind,v,frame);
+ let img=dir%2?vertical(kind,v,frame,dir):runner(kind,v,frame);if(dir%2)left=false;
  c.save();c.translate(round(x),round(y));if(left)c.scale(-1,1);
  draw(img,-17*s,-37*s,34*s,39*s);c.restore()
 }
@@ -1066,9 +1168,9 @@ function tick(){
  let old=g.team;g.from=old;g.team=[h];g.steps++;
  if(caught){
   // The new uniform appears directly behind the leader, retaining this runner's face.
-  g.team.push({...old[0],v:g.runner.v},...old.slice(1));
+  g.team.push({...old[0],trail:g.dir,face:h.face,v:g.runner.v},...old.slice(1));
   g.from=[old[0],g.runner,...old.slice(1)];
-  g.hit={...h};g.flash=.78;g.hold=.25;g.score++;
+  g.hit={...h};g.flash=.78;g.hold=.25;g.score++;put('dnipro.wallet.'+level,balance(level)+1);wallet(level);
   g.runner=null;g.prev=null;
   if(g.score>best){best=g.score;g.fresh=true;session.record(best,level)}
   say.textContent='Мобілізовано '+g.score;speak(1);
@@ -1112,7 +1214,7 @@ function renderPark(t){
  }
  if(g.runner){
   let r=g.runner,[a,b]=coord(g.prev||r,r,g.travel);
-  mark(a,b);shadow(a,b);person('civil',r.v,level===1?2:g.ready?0:frame,a,b+.444*unit,unit/37,r.face<0);
+  mark(a,b);shadow(a,b);person('civil',r.v,level===1?8:g.ready?0:frame,a,b+.444*unit,unit/37,r.face<0,r.trail??0);
   alarmMark(a,b-unit*1.02+sin(t*6)*1.8,max(.75,unit*.024))
  }
  for(let i=g.team.length-1;i>=0;i--){
@@ -1124,7 +1226,7 @@ function renderPark(t){
    for(let k=0;k<3;k++)segment(px-dx*k-dy*k,py-dy*k+dx*k,px-dx*k+dy*k,py-dy*k-dx*k,'#b3ffff',1);
   }
   shadow(a,b);
-  person(i?'soldier':'lead',p.v||0,(frame+i*3)%8,a,b+unit*.45,unit/(i?39:35),p.face<0,i?0:g.ready?1:g.dir)
+  person(i?'soldier':'lead',p.v||0,(frame+i*3)%8,a,b+unit*.45,unit/(i?39:35),p.face<0,i?(p.trail??g.dir):g.ready?1:g.dir)
  }
  if(g.flash>0){
   let v=1-g.flash/.78,[a,b]=coord(g.hit,g.hit,1);
@@ -1132,7 +1234,7 @@ function renderPark(t){
    let ang=i*7.26,r=unit*(.25+v*1.45);
    sparkle(a+cos(ang)*r,b+sin(ang)*r-v*5,round((1-v)*4),i%2?'#fffedc':'#ffdc35')
   }
-  let by=max(60,b-unit*(.8+v));print('+1',a+1,by+2,2,INK,'center',1,1);print('+1',a,by,2,'#fff477','center',1,1)
+  let by=max(60,b-unit*(.8+v));pattern(round(a)+13,round(by)+1,rewards[level-1][1],rewards[level-1][2]);print('+1',a+1,by+2,2,INK,'center',1,1);print('+1',a,by,2,'#fff477','center',1,1)
  }
  c.restore();
 }
@@ -1143,13 +1245,22 @@ const buttons=new Map(), pad2=n=>(''+n).padStart(2,'0');
 function getPref(name,fallback){try{return localStorage.getItem('dnipro.'+name)??fallback}catch{return fallback}}
 function savePref(name,v){try{localStorage.setItem('dnipro.'+name,String(v))}catch{}}
 let level=session.level,best=session.bestFor(level),sound=session.sound;
-let audioCtx,master;
+let audioCtx,master,shopPaused=false;
+wallet(level);showVolume();
+listen(slider,'input',()=>{
+ const value=Number(slider.value);
+ if(value>0){loud=value;put('gameon.volume',loud)}
+ if(sound!==(value>0))toggleSound();
+ if(master)master.gain.value=value/100;
+ showVolume()
+});
+listen(slider,'pointerup',()=>screenEl.focus({preventScroll:true}));
 function wake(){
  if(!sound)return;
  try{
   if(!audioCtx){
    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-   master=audioCtx.createGain();master.gain.value=.7;master.connect(audioCtx.destination);
+   master=audioCtx.createGain();master.gain.value=loud/100;master.connect(audioCtx.destination);
   }
   if(audioCtx.state==='suspended')audioCtx.resume();
  }catch{}
@@ -1201,7 +1312,7 @@ function resumeSpeech(){
 }
 function toggleSound(){
  sound=!sound;savePref('sound',sound?1:0);session.volume(sound);
- if(master)master.gain.value=sound?.7:0;
+ showVolume();if(master)master.gain.value=sound?loud/100:0;
  if(sound){wake();resumeSpeech()}else stopSpeech()
 }
 
@@ -1335,7 +1446,7 @@ function pad(t){
 }
 function chooseLevel(n){
  if(mode!=='run'||!board?.ready||n<1||n>3)return;
- level=n;best=session.bestFor(n);session.setLevel(n);
+ level=n;best=session.bestFor(n);session.setLevel(n);wallet(n);board.flight=n===2?.46:0;
  say.textContent='Рівень '+n+'. '+difficulty[n-1].text;
 }
 function promptMove(t){
@@ -1351,7 +1462,8 @@ function promptMove(t){
   bevel(xx,yy,bw,26,3,active?'#b36c12':e.hot?'#677cc4':'#344770');
   bevel(xx,yy,bw,24,3,active?'#ffcf28':e.hot?'#4e68a1':'#253760');
   row(xx+3,yy,bw-6,active?'#fff7ac':'#4f68a0');
-  print(String(n),xx+bw/2,yy+5,2,active?INK:WHITE,'center',1,1)
+  pattern(xx+floor(bw/2)-15,yy+6,rewards[n-1][1],rewards[n-1][2]);
+  print(String(n),xx+bw/2+8,yy+5,2,active?INK:WHITE,'center',1,1)
  }
  print(['СТОЇТЬ НА МІСЦІ','ЗВИЧАЙНА ШВИДКІСТЬ','НА 20% ШВИДШИЙ'][level-1],cx,y+51,1,GOLD);
  print(touchUI?'СВАЙП АБО СТРІЛКИ':'СТРІЛКИ АБО WASD',cx,y+65,1,WHITE);
@@ -1377,8 +1489,9 @@ function overlay(t){
   else print('РАУНД ЗУПИНЕНО',W/2,y+51,1,'#b4d4ff');
   let result='МОБІЛІЗОВАНО '+board.score;
   print(result,W/2,y+71,W>=205?2:1,'#9cffb3','center',1,W>=205?0:1);
-  print('РІВЕНЬ '+level+' · '+(lost&&board.fresh?'РЕКОРД!':'РЕКОРД '+best),W/2,y+98,1,GOLD);
-  playButton(y+136,lost?'ЩЕ РАЗ':'ДАЛІ',lost?()=>start():pause,!lost);
+  pattern(round(W/2)-19,y+84+(W>=205?4:0),rewards[level-1][1],rewards[level-1][2]);print('+'+board.score,W/2-3,y+87+(W>=205?4:0),1,WHITE,'left');
+  print('РІВЕНЬ '+level+' · '+(lost&&board.fresh?'РЕКОРД!':'РЕКОРД '+best),W/2,y+103,1,GOLD);
+  playButton(y+139,lost?'ЩЕ РАЗ':'ДАЛІ',lost?()=>start():pause,!lost);
   smallButton('return',y+178,'У МЕНЮ',home);
  }
 }
@@ -1409,7 +1522,7 @@ screenEl.addEventListener('pointerup',e=>{
 listen(window,'pointercancel',()=>{downAt=null});
 const steeringKeys={ArrowRight:0,KeyD:0,ArrowDown:1,KeyS:1,ArrowLeft:2,KeyA:2,ArrowUp:3,KeyW:3};
 listen(window,'keydown',e=>{
- let key=e.code;
+ if(pop.open||e.target===slider&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'].includes(e.code))return;let key=e.code;
  if(document.activeElement?.closest?.('.pbar')&&(key==='Enter'||key==='Space'))return;if(mode==='portrait'){if(key==='Escape')closePortrait(false);return}
  if(e.altKey||e.metaKey||e.ctrlKey)return;
  if(mode==='run'&&board.ready&&/^(Digit|Numpad)[123]$/.test(key)){chooseLevel(Number(key.slice(-1)));return}
@@ -1532,6 +1645,8 @@ function heroEditor(t){
  return {
  focus(){screenEl.focus({preventScroll:true})},
  menu(){home()},
+ shopPause(){shopPaused=mode==='run'&&!board.ready;if(shopPaused)pause()},
+ shopReturn(){if(shopPaused&&mode==='pause')pause();shopPaused=false;screenEl.focus({preventScroll:true})},
  remove(){ended=true;stopSpeech();cancelAnimationFrame(raf);ro?.disconnect();off.forEach(f=>f());if(audioCtx)audioCtx.close().catch(()=>{});host.replaceChildren()}
  }
 }
