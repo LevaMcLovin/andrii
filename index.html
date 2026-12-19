@@ -1470,10 +1470,11 @@ function spawn(){
  if(!choices.length){endGame('ПОЛЕ ЗАПОВНЕНО');return}
  g.prev=g.runner=choices[floor(Math.random()*choices.length)];g.flight=0;
 }
+function speedScore(){return min(board.score,10)}
 function npcSpeed(){
  if(level===1)return 0;
  if(level===3)return 1.2;
- return board.score===0?.43:min(.73,.49+board.score*.014)
+ return board.score===0?.43:min(.73,.49+speedScore()*.014)
 }
 function flee(){
  let g=board,h=g.team[0],r=g.runner;
@@ -1527,7 +1528,7 @@ function tick(){
   if(!g.runner)spawn();
  }
 }
-function delay(){return max(.122,.232-board.score*.0055)}
+function delay(){return max(.122,.232-speedScore()*.0055)}
 function advance(dt){
  let g=board;
  if(g.done||g.ready)return;
