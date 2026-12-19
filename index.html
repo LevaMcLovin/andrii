@@ -195,14 +195,15 @@ svg[shape-rendering]{stroke:none}.soon svg{width:46px;height:46px;color:#bcafff;
 .shopHint{color:#c5bfdc;font-size:13px;line-height:1.45;margin:14px 0 0}
 @media(max-width:540px){#pop.shopping{padding:12px}.shopping .row{top:-12px}.shopping h3{font-size:21px}.wardrobe{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.outfit{padding:6px}.look{height:83px}.outfit b{font-size:13px}.funds{gap:6px}.funds div{padding:5px}.roleTitle{margin:12px 0 8px}.outfit button{font-size:12px}}
 
-.look,.look.basic{width:100%;display:grid;place-items:center}.look img,.look.basic img{position:static;transform:none;height:100%;width:auto;max-width:100%;image-rendering:pixelated;object-fit:contain}</style>
+.look,.look.basic{width:100%;display:grid;place-items:center}.look img,.look.basic img{position:static;transform:none;height:100%;width:auto;max-width:100%;image-rendering:pixelated;object-fit:contain}#account{color:#dacbff}#account.online{color:#92efc1}.stay{margin:12px auto 0;padding:10px;color:#decfff}#syncState{font-size:14px;color:#c2baff}@media(max-width:1170px){.tools span{display:none}}@media(max-width:360px){.tools{gap:6px}#word{width:93px}}
+</style>
 </head>
 <body>
 <canvas class="pixel" id="decor" aria-hidden="true"></canvas>
 <noscript><div style="padding:20px">Для гри потрібен JavaScript. Збережи файл і відкрий його в браузері, який підтримує локальні HTML-файли.</div></noscript><header><div class="wrap bar">
 <a class="brand" aria-label="GameON — усі ігри" href="#all"><svg viewBox="0 0 22 18" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h2v2H4zm12 0h2v2h-2zM6 2h2v2H6zm8 0h2v2h-2zM4 4h14v2h2v2h2v7h-2v-4h-2v4H4v-4H2v4H0V8h2V6h2zM4 15h3v2H3v-2zm11 0h4v2h-4z"/><path fill="#171329" d="M5 8h3v3H5zm9 0h3v3h-3zM9 13h4v2H9z"/></svg><canvas class="pixel" id="word" aria-hidden="true"></canvas></a>
 <nav class="tabs" aria-label="Колекція"><button id="all" class="active" data-icon="grid">Усі ігри</button><button id="fav" data-icon="heart">Обране</button></nav>
-<div class="tools"><button id="shop" title="Магазин скінів" aria-label="Магазин скінів"></button><button id="records" data-icon="cup" aria-label="Рекорди"><span>Рекорди</span></button><button class="square" id="sound"></button></div>
+<div class="tools"><button id="account" aria-label="Увійти через GitHub"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/></svg><span>Увійти</span></button><button id="shop" title="Магазин скінів" aria-label="Магазин скінів"></button><button id="records" data-icon="cup" aria-label="Рекорди"><span>Рекорди</span></button><button class="square" id="sound"></button></div>
 </div></header>
 <main class="wrap">
 <div class="row"><h1><span id="heading">Моя колекція</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 7h4v6h4v3h5v4h-5v3h-4v6H9v-6H5v-3H0v-4h5v-3h4zm15-6h3v4h4v3h-4v4h-3V8h-4V5h4z"/><path fill="#ac8eff" d="M24 22h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg></h1>
@@ -269,8 +270,126 @@ function pixelText(cv,lines,brand=false){
 }
 pixelText($('word'),['GAMEON'],true);
 const memory={};
-function get(key,d=''){try{return memory[key]??localStorage.getItem(key)??d}catch{return memory[key]??d}}
-function put(key,val){memory[key]=String(val);try{localStorage.setItem(key,memory[key])}catch{}}
+const projectURL='https://oiejipbhiezcuxvkncpm.supabase.co',publishable='sb_publishable_GwkqgjE4psb2z6DSywfvvA_1VXdzBhQ';
+const account=$('account');
+const syncedKey=k=>/^dnipro\.(best(\.[13])?|wallet\.[123]|skin\.lead\.[a-z]+|win\.full-1)$/.test(k);
+let cloud=null,client=null,booting=false,busy=false,timer,queued=false,notice='',userId='',loginName='';
+const numberOf=x=>Number.isSafeInteger(x)&&x>0?x:0;
+function mergeSave(a={},b={}){
+ const out={devices:{},records:{},owned:{}};
+ for(const data of [a,b]){
+  for(const [id,counts] of Object.entries(data.devices||{})){
+   if(!/^[a-f0-9-]{36}$/.test(id))continue;
+   out.devices[id]=[0,1,2].map(i=>Math.max(numberOf(counts?.[i]),out.devices[id]?.[i]||0))
+  }
+  for(const n of [1,2,3])out.records[n]=Math.max(out.records[n]||0,numberOf(data.records?.[n]));
+  for(const item of catalog)if(!item.free&&data.owned?.[item.id]===true)out.owned[item.id]=true
+ }
+ return out
+}
+function readProgress(k,d){
+ if(k.startsWith('dnipro.best'))return String(cloud.records[k.split('.')[2]||2]||0);
+ if(k.startsWith('dnipro.wallet.')){
+  const n=Number(k.slice(-1));
+  const total=Object.values(cloud.devices).reduce((sum,v)=>sum+v[n-1],0);
+  return String(Math.max(0,total-catalog.reduce((sum,i)=>sum+(i.currency===n&&cloud.owned[i.id]?i.cost:0),0)))
+ }
+ return cloud.owned[k==='dnipro.win.full-1'?'pink':k.split('.').pop()]?'1':d
+}
+function saveLocal(){
+ try{localStorage.setItem('go.save.'+userId,JSON.stringify(cloud))}catch{}
+}
+function updateProgress(k,val){
+ if(k.startsWith('dnipro.best')){let n=k.split('.')[2]||2;cloud.records[n]=Math.max(cloud.records[n],+val)}
+ else if(k.startsWith('dnipro.wallet.')){
+  const diff=+val-Number(readProgress(k,0));
+  if(diff<=0)return;
+  (cloud.devices[device]??=[0,0,0])[+k.slice(-1)-1]+=diff
+ }else cloud.owned[k==='dnipro.win.full-1'?'pink':k.split('.').pop()]=true;
+ saveLocal();queued=true;clearTimeout(timer);timer=setTimeout(syncNow,800)
+}
+function guestScores(){
+ const records={};for(const n of [1,2,3])records[n]=points(games[0],n);return {records}
+}
+function reflect(){
+ account.title=cloud?'Профіль · '+loginName:'Увійти через GitHub';
+ account.setAttribute('aria-label',account.title);
+ account.querySelector('span').textContent=cloud?'Профіль':'Увійти';
+ account.classList.toggle('online',!!cloud);
+ frame?.refreshWallet();if(!frame)render();
+ if(pop.open&&$('syncState'))$('syncState').textContent=notice
+}
+async function syncNow(){
+ if(!cloud||!client)return false;
+ if(busy){queued=true;return false}
+ busy=true;notice='Синхронізація…';reflect();
+ try{
+  for(let i=0;i<5;i++){
+   const table=()=>client.from('gameon_saves');
+   const {data,error}=await table().select('revision,progress').eq('owner',userId).maybeSingle();
+   if(error)throw error;
+   cloud=mergeSave(data?.progress,cloud);saveLocal();queued=false;
+   const snapshot=JSON.parse(JSON.stringify(cloud));
+   if(!data||JSON.stringify(mergeSave(data.progress))!==JSON.stringify(snapshot)){
+    const res=await (data?table().update({revision:data.revision+1,progress:snapshot}).eq('owner',userId).eq('revision',data.revision):table().insert({progress:snapshot})).select('revision');
+    if(res.error?.code==='23505')continue;
+    if(res.error)throw res.error;
+    if(!res.data.length)continue
+   }
+   if(queued)continue;
+   notice='Синхронізовано · '+new Date().toLocaleTimeString('uk-UA');return true
+  }
+  throw Error()
+ }catch{notice='Не вдалося синхронізувати. Повторимо після підключення.';return false}
+ finally{busy=false;reflect();if(queued){clearTimeout(timer);timer=setTimeout(syncNow,4000)}}
+}
+let device=typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'';
+try{device=localStorage.getItem('go.device')||device;if(device)localStorage.setItem('go.device',device)}catch{}
+function profile(){
+ show('Акаунт GameON','<p id="userLine"></p><p id="syncState" role="status"></p><button class="play" id="goLogin"></button><button class="stay" id="stayLocal"></button>');
+ $('userLine').textContent=cloud?'GitHub · '+loginName:'Грай без входу або синхронізуй рекорди, валюту й скіни через GitHub. Вищий рекорд з цього пристрою додасться до профілю. Гостьові покупки й валюта залишаться окремо.';
+ $('syncState').textContent=notice;
+ $('goLogin').textContent=cloud?'Синхронізувати':'Увійти через GitHub';
+ $('stayLocal').textContent=cloud?'Вийти з акаунта':'Грати як гість';
+ $('goLogin').onclick=async()=>{
+  if(cloud)return syncNow();
+  if(booting)return;
+  if(!client)return location.reload();
+  const {error}=await client.auth.signInWithOAuth({provider:'github',options:{redirectTo:location.origin+location.pathname}});
+  if(error)$('syncState').textContent='Помилка входу. Спробуй ще раз.'
+ };
+ $('stayLocal').onclick=async()=>{
+  if(!cloud)return pop.close();
+  if(busy||booting)return;
+  if(!await syncNow()&&!confirm('Є незбережені зміни. Вийти й залишити їх на цьому пристрої?'))return;
+  const {error}=await client.auth.signOut({scope:'local'});if(!error)location.replace(location.pathname)
+ }
+}
+account.onclick=profile;
+async function initAccount(){
+ if(!projectURL.startsWith('https://')||location.protocol!=='https:'||!device){account.hidden=true;return}
+ booting=true;
+ try{
+  const fresh=new URL(location.href).searchParams.has('code');
+  const {createClient}=await Promise.race([import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/+esm'),new Promise((_,reject)=>setTimeout(reject,6500))]);
+  client=createClient(projectURL,publishable,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
+  const {data,error}=await client.auth.getSession();if(error)throw error;
+  const u=data.session?.user;
+  client.auth.onAuthStateChange((event,session)=>{if(!booting&&event!=='INITIAL_SESSION'&&(session?.user?.id||'')!==userId)location.replace(location.pathname)});
+  if(!u){if(fresh)notice='Вхід не завершено. Спробуй ще раз.';return}
+  userId=u.id;loginName=u.user_metadata?.user_name||'Гравець';
+  let prev;try{prev=JSON.parse(localStorage.getItem('go.save.'+userId))}catch{}
+  cloud=mergeSave(prev||{},fresh||!prev?guestScores():{});
+  history.replaceState(null,'',location.pathname);await syncNow();
+  setInterval(()=>{if(!document.hidden)syncNow()},25000);
+  for(const e of ['online','focus'])window.addEventListener(e,()=>syncNow());
+  window.addEventListener('storage',e=>{if(e.key==='go.save.'+userId&&e.newValue)try{cloud=mergeSave(cloud,JSON.parse(e.newValue));reflect()}catch{}})
+ }catch{notice='Вхід недоступний. Перевір підключення до інтернету.'}
+ finally{booting=false;reflect()}
+}
+
+function get(key,d=''){if(cloud&&syncedKey(key))return readProgress(key,d);if(key.startsWith('dnipro.equipped.')&&cloud)key=userId+'.'+key;try{return memory[key]??localStorage.getItem(key)??d}catch{return memory[key]??d}}
+function put(key,val){if(cloud&&syncedKey(key))return updateProgress(key,val);if(key.startsWith('dnipro.equipped.')&&cloud)key=userId+'.'+key;memory[key]=String(val);try{localStorage.setItem(key,memory[key])}catch{}}
 let tab='all',prefs=new Set(),current=null,frame=null,anchor=null,muted=get('gameon.sound',get('dnipro.sound','1'))==='0';
 try{prefs=new Set(JSON.parse(get('gameon.likes','[]')))}catch{}
 const difficulty=[{text:'Стоїть на місці'},{text:'Звичайна швидкість'},{text:'На 20% швидший за героя'}];
@@ -1880,13 +1999,13 @@ function heroEditor(t){
  return {
  focus(){screenEl.focus({preventScroll:true})},
  menu(){home()},
- refreshWallet(){wallet(level)},
+ refreshWallet(){wallet(level);best=session.bestFor(level)},
  shopPause(){shopPaused=mode==='run'&&!board.ready;if(shopPaused)pause()},
  shopReturn(){if(shopPaused&&mode==='pause')pause();shopPaused=false;screenEl.focus({preventScroll:true})},
  remove(){ended=true;stopSpeech();cancelAnimationFrame(raf);ro?.disconnect();off.forEach(f=>f());if(audioCtx)audioCtx.close().catch(()=>{});host.replaceChildren()}
  }
 }
-function launch(g,from){
+function launch(g,from){if(booting){show("Акаунт GameON","<p>Перевіряємо вхід. Спробуй ще раз за мить.</p>");return}
  if(frame)return;
  anchor=from;current=g;const player=$('player');player.hidden=false;$('now').textContent=g.title;
  document.body.classList.add('playing');document.documentElement.classList.add('playing');
@@ -1899,7 +2018,7 @@ function launch(g,from){
  frame.focus();
  try{history.pushState({play:g.id},'','#play-'+g.id)}catch{}
 }
-function leave(){
+function leave(){if(cloud)syncNow();
  if(!frame)return;
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  frame.remove();frame=null;current=null;$('player').hidden=true;document.body.classList.remove('playing');document.documentElement.classList.remove('playing');render();document.querySelector('.play')?.focus({preventScroll:true})
@@ -1938,5 +2057,6 @@ function backdrop(){
  }
 }
 if(typeof ResizeObserver==='function')new ResizeObserver(backdrop).observe(document.body);else{backdrop();window.addEventListener('resize',backdrop)}
+if(typeof location!=="undefined")initAccount();
 </script>
 </body></html>
