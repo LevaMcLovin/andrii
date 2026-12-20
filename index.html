@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src https://oiejipbhiezcuxvkncpm.supabase.co; script-src https://cdn.jsdelivr.net/npm/ 'self' 'sha256-OPBGkSTXVHoflP7GVB7F2lT3vSzyOAVn6JdRYQTFiO8=' 'sha256-NSjmbTGWzq0e0Rik+VLw8C6IiWe14C7prOiW6rRmKp4='">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src https://oiejipbhiezcuxvkncpm.supabase.co; script-src https://cdn.jsdelivr.net/npm/ 'self' 'sha256-YJFLAL8i/H/CkhxvCxYHVxjjVycd+5TvSppAAQwzRIM=' 'sha256-NSjmbTGWzq0e0Rik+VLw8C6IiWe14C7prOiW6rRmKp4='">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#100f1f">
 <title>LevaMcLovin — Колекція ігор</title>
@@ -263,7 +263,7 @@ main>.row{margin-bottom:18px}
  .brand svg{width:28px}.brand{gap:5px}.tools{gap:6px}.tools .square{width:33px}
  .goalRow{grid-template-columns:32px 1fr auto;gap:8px}.goalRow .medal{height:32px}
 }
-/* Я за мир */
+/* Дерусифікація */
 #air,#air>canvas{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;touch-action:none;outline:0}
 #air{isolation:isolate;background:#151436;font-family:'Segoe UI',system-ui,sans-serif}
 #air>canvas{image-rendering:pixelated}
@@ -341,7 +341,7 @@ main>.row{margin-bottom:18px}
 .lmProfile .import{border-top:1px solid #514668;padding-top:12px;color:#beb3da;font-size:14px}
 @media(max-width:480px){.lmProfile{gap:11px;margin-top:12px}.lmProfile small,.lmProfile p{font-size:13px}.lmProfile .modes button{font-size:14px}}
 
-</style>
+.card.flight h2{display:flex;align-items:center}.card.flight h2 canvas{height:auto;width:100%;max-width:395px}.airCard h2{font-size:clamp(24px,7vw,39px)}#airNote{max-width:94%;width:max-content;white-space:normal}.flightRates span{white-space:nowrap}.flightRates{gap:8px;font-size:13px}</style>
 </head>
 <body>
 <canvas class="pixel" id="decor" aria-hidden="true"></canvas>
@@ -373,9 +373,9 @@ const games=[{
  open:openChase
 },{
 
- id:'airmail',title:'Я за мир',kind:'Аркада',players:'1 гравець',score:'night.best',audio:'night.sound',tags:'ніч москва лютий liutyi український дрон аркада політ знижено wb wildberries',
+ id:'airmail',title:'Дерусифікація',kind:'Аркада',players:'1 гравець',score:'night.best',audio:'night.sound',tags:'ніч москва лютий liutyi український дрон аркада політ знижено wb wildberries',
  desc:'Керуй дроном «Лютий» над нічною Москвою. Лети між вежами Wildberries і червоним пунктиром.',
- rules:'Одне натискання підкидає дрон «Лютий» угору. Між натисканнями він падає. Пролети крізь проміжок — дрон автоматично скине бомбу на вежу WB, а лічильник «Знижено» зросте на 1. Зачепиш пунктир — прилетить ракета. Удар об вежу або падіння теж завершують політ. За кожні 3 вежі за політ отримаєш монету, за 5 — діамант. Рекорди 10 і 25 відкривають нові кольори дрона.',
+ rules:'Одне натискання підкидає дрон «Лютий» угору. Між натисканнями він падає. Пролети крізь проміжок — дрон автоматично скине бомбу на вежу WB, а лічильник «Знижено» зросте на 1. Зачепиш пунктир — прилетить ракета. Удар об вежу або падіння теж завершують політ. За один політ отримуєш батончик за кожні 2 вежі, монету за кожні 10 і діамант за кожні 25. Нагороди додаються. Рекорди 10 і 25 відкривають нові кольори дрона.',
  keys:[['Підкинути дрон','Пробіл W ↑'],['Пауза','P'],['Спочатку','R'],['Звук','M']],
  touch:'Торкайся ігрового поля для кожного підйому. Утримувати палець не потрібно.',
  open:openFlight
@@ -409,17 +409,17 @@ const font={
  'Ц':[102,102,102,102,102,102,127,127,3],'Я':[63,127,99,99,127,63,59,115,99],
  'G':[62,127,99,96,111,103,99,127,62],'E':[127,127,96,126,126,96,96,127,127],'N':[99,115,123,127,111,103,99,99,99]
 };
-font.O=font.О;font.A=font.А;font.M=font.М;
+font.Д=[30,62,54,54,54,102,127,127,99];font.Ф=[8,62,127,107,107,127,62,8,8];font.К=[99,103,110,124,120,124,110,103,99];font.O=font.О;font.A=font.А;font.M=font.М;
 font[' ']=Array(9).fill(0);
 function pixelText(cv,lines,brand=false){
  const s=3,cell=k=>k==='І'?4:7;
  let w=Math.max(...lines.map(str=>Array.from(str).reduce((n,k)=>n+cell(k)+1,-1)));
- cv.width=w*s;cv.height=brand?27:66;
+ cv.width=w*s;cv.height=brand?27:lines.length===1?31:66;
  let c=cv.getContext('2d');
  lines.forEach((line,i)=>{
  let left=0;
  for(let k of line){
-  const gold=brand?left>=32:i===1;
+  const gold=brand?left>=32:lines.length===1?left>=48:i===1;
   const a=font[k],y=i*35;
   for(let pass of brand?[0]:[1,0])for(let v=0;v<9;v++)for(let u=0;u<cell(k);u++)if(a[v]&(1<<(cell(k)-u-1))){
    c.fillStyle=pass?(gold?'#b3591c':'#8173b7'):gold?(brand?'#ffdb49':v<2?'#ffe880':v<6?'#ffda46':'#ffbf23'):(v<6?'#fffdf7':'#e8e4ff');
@@ -700,7 +700,7 @@ function render(){
    card.querySelector('.keys').innerHTML='<span>Політ</span><kbd>Пробіл</kbd>'
   }
   if(g.id==='mobilizitsiia'||g.id==='airmail'){
-   let cv=document.createElement('canvas');cv.className='pixel';cv.textContent=g.title;pixelText(cv,g.id==='airmail'?['Я ЗА','МИР']:g.title.toUpperCase().split(' '));h.replaceChildren(cv)
+   let cv=document.createElement('canvas');cv.className='pixel';cv.textContent=g.title;pixelText(cv,g.id==='airmail'?[g.title.toUpperCase()]:g.title.toUpperCase().split(' '));h.replaceChildren(cv)
   }
   if(g.cover)card.querySelector('.art').style.backgroundImage='url('+g.cover+')';
   let like=card.querySelector('.like');setLike(like,g);
@@ -1154,12 +1154,12 @@ function flightCover(){
 }
 
 function openFlight(host,session){
- host.innerHTML='<div id="air" tabindex="-1" aria-label="Я за мир"><canvas aria-label="Дрон «Лютий» між вежами WB і червоним пунктиром"></canvas><div class="airHud"><div id="airPts" aria-live="polite"></div><button id="airPause" class="square" aria-label="Пауза">Ⅱ</button></div><div id="airNote" role="status"></div><div id="airPanel"></div><div id="airHint">Тап або пробіл — угору</div></div>';
+ host.innerHTML='<div id="air" tabindex="-1" aria-label="Дерусифікація"><canvas aria-label="Дрон «Лютий» між вежами WB і червоним пунктиром"></canvas><div class="airHud"><div id="airPts" aria-live="polite"></div><button id="airPause" class="square" aria-label="Пауза">Ⅱ</button></div><div id="airNote" role="status"></div><div id="airPanel"></div><div id="airHint">Тап або пробіл — угору</div></div>';
  const root=$('air'),cv=root.querySelector('canvas'),c=cv.getContext('2d'),a=flightArt(c),panel=$('airPanel'),pauseBtn=$('airPause'),hint=$('airHint'),note=$('airNote');
  const scenery=document.createElement('canvas'),bg=flightArt(scenery.getContext('2d'));
  const off=[],on=(el,key,f)=>{el.addEventListener(key,f);off.push(()=>el.removeEventListener(key,f))};
  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
- let mode='home',w=0,h=0,x=0,y=.48,vy=0,items=[],crash=null,points=0,earned=0,bonus=0,t=0,skyTime=0,prev=0,raf,skyAge=1,ctx,master,noticeUntil=0,ended=false;
+ let mode='home',w=0,h=0,x=0,y=.48,vy=0,items=[],crash=null,points=0,bars=0,earned=0,bonus=0,t=0,skyTime=0,prev=0,raf,skyAge=1,ctx,master,noticeUntil=0,ended=false;
 
  const best=()=>session.bestFor(2),paintKey='night.style.'+(userId||'guest');
  let style=[0,1,2].includes(+get(paintKey))?+get(paintKey):0;
@@ -1193,9 +1193,9 @@ function openFlight(host,session){
   note.hidden=true;hud();
   if(next==='fly'){root.focus({preventScroll:true});return}
   const home=next==='home',over=next==='over';
-  panel.innerHTML='<div class="airCard"><div class="airKicker">'+(home?'МОСКВА  •  ДРОН «ЛЮТИЙ»':over?({rocket:'ВЛУЧАННЯ РАКЕТИ',tower:'ЗІТКНЕННЯ З WB',ground:'ПАДІННЯ'})[crash.kind]:'ПОЛІТ ПРИЗУПИНЕНО')+'</div><h2>'+(home?'Я за мир':over?'Знижено · '+points:'Пауза')+'</h2>'+
-   (home?'<p>Пролітай між червоним пунктиром і вежею WB. Бомба падає автоматично.</p><div class="flightRates"><span>3 вежі '+jewel(2)+' +1</span><span>5 веж '+jewel(3)+' +1</span></div><div class="hangar" aria-label="Колір дрона"></div>':
-    '<div class="flightPay">'+jewel(2)+' +'+earned+' &nbsp; '+jewel(3)+' +'+bonus+'</div><p>Рекорд · '+best()+'</p>')+
+  panel.innerHTML='<div class="airCard"><div class="airKicker">'+(home?'МОСКВА  •  ДРОН «ЛЮТИЙ»':over?({rocket:'ВЛУЧАННЯ РАКЕТИ',tower:'ЗІТКНЕННЯ З WB',ground:'ПАДІННЯ'})[crash.kind]:'ПОЛІТ ПРИЗУПИНЕНО')+'</div><h2>'+(home?'Дерусифікація':over?'Знижено · '+points:'Пауза')+'</h2>'+
+   (home?'<p>Пролітай між червоним пунктиром і вежею WB. Бомба падає автоматично.</p><div class="flightRates"><span>2 вежі → '+jewel(1)+'</span><span>10 веж → '+jewel(2)+'</span><span>25 веж → '+jewel(3)+'</span></div><div class="hangar" aria-label="Колір дрона"></div>':
+    '<div class="flightPay">'+jewel(1)+' +'+bars+' &nbsp; '+jewel(2)+' +'+earned+' &nbsp; '+jewel(3)+' +'+bonus+'</div><p>Рекорд · '+best()+'</p>')+
    '<button class="play" id="airStart">'+ico('play')+(home?'Злетіти':over?'Ще раз':'Продовжити')+'</button>'+
    (home?'<small>Тап, клік або пробіл — один підйом. Між натисканнями дрон падає.</small>':'<button class="airHome">До ангара</button>')+'</div>';
   if(home){
@@ -1218,7 +1218,7 @@ function openFlight(host,session){
   if(mode==='fly'||mode==='crash')return;
   sound();
   if(mode!=='pause'){
-   t=points=earned=bonus=noticeUntil=0;y=.49;crash=null;items=[];
+   t=points=bars=earned=bonus=noticeUntil=0;y=.49;crash=null;items=[];
    addGate();lift()
   }
   prev=0;view('fly')
@@ -1246,10 +1246,11 @@ function openFlight(host,session){
   g.passed=true;points++;
   let old=best();session.record(points,2);
   let text='';
-  if(points%3===0){put('dnipro.wallet.2',balance(2)+1);earned++;text='+1 монета'}
-  if(points%5===0){put('dnipro.wallet.3',balance(3)+1);bonus++;text+=(text?' · ':'')+'+1 діамант'}
+  if(points%2===0){put('dnipro.wallet.1',balance(1)+1);bars++;text='+1 батончик'}
+  if(points%10===0){put('dnipro.wallet.2',balance(2)+1);earned++;text+=' · +1 монета'}
+  if(points%25===0){put('dnipro.wallet.3',balance(3)+1);bonus++;text+=(text?' · ':'')+'+1 діамант'}
   if(dailyScore(1,points)){earned+=5;text='Завдання дня · +5 монет'}
-  if((points===10||points===25)&&old<points)text='Відкрито колір «'+(points===10?'М’ята':'Малина')+'»';
+  if((points===10||points===25)&&old<points)text+=' · Відкрито колір «'+(points===10?'М’ята':'Малина')+'»';
   if(text)notify(text);
   tone(720);tone(1020,.14,.07);hud()
  }
