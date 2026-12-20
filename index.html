@@ -196,7 +196,121 @@ svg[shape-rendering]{stroke:none}.soon svg{width:46px;height:46px;color:#bcafff;
 @media(max-width:540px){#pop.shopping{padding:12px}.shopping .row{top:-12px}.shopping h3{font-size:21px}.wardrobe{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.outfit{padding:6px}.look{height:83px}.outfit b{font-size:13px}.funds{gap:6px}.funds div{padding:5px}.roleTitle{margin:12px 0 8px}.outfit button{font-size:12px}}
 
 .look,.look.basic{width:100%;display:grid;place-items:center}.look img,.look.basic img{position:static;transform:none;height:100%;width:auto;max-width:100%;image-rendering:pixelated;object-fit:contain}#account{color:#dacbff}#account.online{color:#92efc1}.stay{margin:12px auto 0;padding:10px;color:#decfff}#syncState{font-size:14px;color:#c2baff}@media(max-width:1170px){.tools span{display:none}}@media(max-width:360px){.tools{gap:6px}#word{width:93px}}
-#brandName{font-weight:800;font-size:clamp(18px,2.6vw,29px);color:#ffdb49;white-space:nowrap;letter-spacing:-.04em}</style>
+#brandName{font-weight:800;font-size:clamp(18px,2.6vw,29px);color:#ffdb49;white-space:nowrap;letter-spacing:-.04em}/* Collection */
+main.wrap{padding-top:clamp(20px,4vh,46px)}
+main>.row{margin-bottom:18px}
+#missions,#missions button,#pocket span,.dayAction,.dayAction span,.flightPay{display:flex;align-items:center}
+#missions{gap:12px;margin-bottom:24px}
+#missions button{border:1px solid #484061;border-radius:12px;padding:10px 15px;min-height:46px;color:#efeafd;background:#211e35;gap:10px;font-size:15px}
+#missions button:hover{background:#33284c;border-color:#ad8bff}
+#missions button>svg{color:#bfa2ff}
+#missions #achieve>svg{color:#ffdc67}
+#missions b{font-size:14px;color:#c5b8e5;font-variant-numeric:tabular-nums}
+#missions #pocket{margin-left:auto;gap:18px;font-weight:800}
+#pocket span,.dayAction span{gap:6px}#pocket svg,.dayAction svg,.flightPay svg{width:23px;height:23px}
+#list{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#list .empty{grid-column:1/-1}
+.card{min-width:0;display:flex;flex-direction:column}
+.card .scene{display:flex;align-items:stretch;flex-direction:column;min-height:0;padding:0;flex:1}
+.card .art{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:404/215;background-position:center;background-size:cover}
+.card .scene:before{display:none}
+.card .copy{display:flex;flex-direction:column;width:auto;flex:1;padding:0 clamp(18px,2.2vw,32px) 24px}
+.card .meta{position:absolute;top:15px;left:15px;right:15px;justify-content:space-between}
+.card .meta span{background:#121024dc;padding:6px 10px;color:#faf7ff;font-size:13px;border-radius:8px;box-shadow:0 2px 4px #140c2b22}
+.card .meta .tag{color:#ebdcff}.card.flight .tag{color:#98f6ed}
+.card .copy h2{height:clamp(58px,5.3vw,78px);width:max-content;max-width:100%;margin:22px 0 12px}
+.card h2 canvas{width:auto;height:100%;max-width:100%}
+.card .copy p{width:100%;max-width:none;font-size:16px;line-height:1.45;margin:0 0 20px}
+.card .actions{margin-top:auto;gap:12px}
+.card .play{height:48px;min-width:0;flex:1;font-size:18px}
+.card .like{width:50px;height:50px}
+.card .under{gap:12px;min-height:60px;padding:10px clamp(16px,2vw,30px)}
+.card .keys{display:none}
+#dayToast{position:absolute;top:16%;left:50%;transform:translateX(-50%);border-radius:12px;background:#19132cf2;font-weight:800;color:#ffdd54;padding:10px 14px;pointer-events:none;white-space:nowrap;z-index:7}
+#pop:has(#goalList){width:min(94vw,540px);max-height:90dvh;overflow:auto}
+.goalDesc{font-size:15px}
+.goalRow{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;border-top:1px solid #423b5e;padding:14px 0}
+.goalRow .medal{display:grid;place-items:center;color:#b8a7ef;background:#342e50;border-radius:12px;height:44px}
+.goalRow small{display:block;margin:3px 0 8px;font-size:14px;color:#cdc5e3}
+.goalRow em{font:700 14px system-ui;color:#c8b7f4}
+.goalRow.got .medal{background:#493749;color:#ffd852}
+.goalRow.got em{color:#8ce9c2;font-size:22px}
+.goalRow progress{width:100%;height:6px;border:0;display:block;accent-color:#aa8fff;border-radius:6px;overflow:hidden}
+.goalRow progress::-webkit-progress-bar{background:#131223}
+.goalRow progress::-webkit-progress-value{background:#b493ff}
+.goalRow.got progress::-webkit-progress-value{background:#72edc9}
+.dayAction{justify-content:space-between;padding-bottom:17px;gap:9px;font-size:14px;color:#ffda4a;font-weight:700}
+.dayAction button{background:#3e345e;border:1px solid #67548f;border-radius:10px;min-height:40px;padding:7px 14px;color:white}
+.dayAction button:hover{background:#574678}
+.dayAction button svg{width:13px;fill:#ffda4a;stroke:none}
+@media(max-width:820px){
+ #missions{flex-wrap:wrap;gap:9px}#missions button{font-size:14px;padding:9px 12px}
+ #list{gap:15px}.card .under{font-size:13px}.card .stats{gap:5px}
+}
+@media(max-width:700px){
+ #list{grid-template-columns:1fr;gap:22px}
+ #missions{display:grid;grid-template-columns:1fr 1fr;margin-bottom:16px}
+ #missions button{min-width:0;padding:9px 6px;gap:6px;min-height:44px;font-size:14px}
+ #missions #pocket{grid-column:1/-1;justify-content:center;width:100%;min-height:36px;border:0;background:none;padding:0;gap:24px}
+ .card .copy h2{height:clamp(52px,15vw,78px);margin-top:18px}
+ .card .copy p{font-size:15px;margin-bottom:16px}
+ .card .meta{top:10px;left:10px;right:10px}.card .meta span{font-size:11px}
+ .card .under{min-height:52px;font-size:14px}
+ #missions b{font-size:13px}
+}
+@media(max-width:370px){
+ #missions button>svg{display:none}.card .under{padding:8px 12px;font-size:13px}
+ .brand svg{width:28px}.brand{gap:5px}.tools{gap:6px}.tools .square{width:33px}
+ .goalRow{grid-template-columns:32px 1fr auto;gap:8px}.goalRow .medal{height:32px}
+}
+/* Нічний рейс */
+#air,#air>canvas{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;touch-action:none;outline:0}
+#air{isolation:isolate;background:#151436;font-family:'Segoe UI',system-ui,sans-serif}
+#air>canvas{image-rendering:pixelated}
+.airHud{position:absolute;top:12px;left:4%;right:4%;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-weight:900;gap:10px}
+#airLife,#airPts,#airPause,#airNote,#airHint{background:#14132de6;border:1px solid #ad93ff66;color:white;border-radius:13px;text-align:center;line-height:1.2;box-shadow:0 3px #110b2870}
+#airLife{color:#ff577b;font-size:23px;letter-spacing:3px;padding:7px 10px}
+#airLife i{font-style:normal;color:#594461}
+#airPts{position:absolute;left:50%;transform:translateX(-50%);font-size:19px;padding:8px 15px;white-space:nowrap}
+#airPts b{color:#ffdc55}#airPts span{font-size:15px;color:#d3c9ff}#airPts small{margin-left:9px;color:#82ffe1}
+#airPause{pointer-events:auto;font-size:21px}
+#airPanel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#0d072642;padding:18px}
+.airCard{width:min(430px,100%);margin:auto;text-align:center;border:2px solid #ac96ff;border-radius:21px;background:linear-gradient(145deg,#2d2351f7,#14132cf7);box-shadow:0 8px #140d2a,0 22px 70px #100d36a6;padding:clamp(18px,3vw,32px)}
+.airKicker{font-size:12px;letter-spacing:.15em;color:#a6f6ff;font-weight:800}
+.airCard h2{width:100%;color:#ffdb49;font-size:clamp(28px,5vw,43px);font-weight:900;letter-spacing:-.04em;margin:10px 0 16px}
+.airCard p,.airCard small{color:#ede9ff;font-size:16px;line-height:1.4;margin:10px 0}.airCard small{display:block;color:#c2b6e6;font-size:14px;margin:18px auto 0}
+.airCard .play{width:100%;margin:8px 0 4px;min-height:44px}
+.hangar{display:flex;gap:8px;justify-content:center;margin:16px 0 12px}
+.hangar button{display:grid;gap:2px;min-width:0;flex:1;border-radius:11px;padding:6px 4px;background:#342953;border:1px solid #5a4b82;font-size:12px}
+.hangar button[aria-pressed=true]{border-color:#ffdb49;background:#504061;color:#ffe889}
+.hangar canvas{width:100%;max-width:88px;image-rendering:pixelated}
+.hangar button:disabled{filter:grayscale(.7);opacity:.72;cursor:default}
+.airHome{display:block;margin:14px auto 0;min-height:36px}
+.flightPay{gap:7px;justify-content:center;font-size:20px;font-weight:800}
+.flightRates,.flightRates span{display:flex;justify-content:center;align-items:center;gap:5px}
+.flightRates{gap:12px;flex-wrap:wrap;color:#ffe6a1;font-size:14px;font-weight:700}
+.flightRates svg{width:19px;height:19px}
+@media(min-width:701px) and (max-height:820px){
+ .bar{height:66px}main.wrap{padding-top:17px}main>.row{margin-bottom:12px}h1{font-size:32px}
+ #missions{margin-bottom:15px}#missions button{padding-block:7px;min-height:42px}
+ .card .art{aspect-ratio:404/190}
+ .card .copy h2{height:55px;margin:15px 0 9px}
+ .card .copy p{margin-bottom:15px;font-size:15px}
+ .card .copy{padding-bottom:18px}
+ .card .under{min-height:48px;padding-block:6px}
+}
+@media(max-width:360px){.flightRates{font-size:12px;gap:7px}}
+#airHint,#airNote{pointer-events:none;position:absolute;left:50%;transform:translateX(-50%);padding:9px 14px;font-size:14px;white-space:nowrap}
+#airHint{bottom:4%}#airNote{top:18%;color:#ffda4a;font-weight:700}
+@media(max-height:510px){
+ #airPanel{padding:8px}.airCard{width:min(540px,100%);padding:10px 18px}.airKicker{display:none}
+ .airCard h2{font-size:25px;margin:3px auto}.airCard p,.airCard small{font-size:13px;margin:5px auto}
+ .hangar{margin:5px auto;max-width:275px}.hangar canvas{width:57px}.hangar button{padding:2px 4px}
+ .airCard .play{height:38px;min-height:38px;margin:4px auto}.airHud{top:4px}
+ #airLife,#airPts{padding:4px 9px;font-size:17px}
+}
+
+</style>
 </head>
 <body>
 <canvas class="pixel" id="decor" aria-hidden="true"></canvas>
@@ -208,10 +322,14 @@ svg[shape-rendering]{stroke:none}.soon svg{width:46px;height:46px;color:#bcafff;
 <main class="wrap">
 <div class="row"><h1><span id="heading">Моя колекція</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 7h4v6h4v3h5v4h-5v3h-4v6H9v-6H5v-3H0v-4h5v-3h4zm15-6h3v4h4v3h-4v4h-3V8h-4V5h4z"/><path fill="#ac8eff" d="M24 22h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg></h1>
 <label class="search" data-icon="search"><input id="query" placeholder="Пошук ігор" aria-label="Пошук ігор" autocomplete="off"><kbd id="shortcut">/</kbd><button id="clear" data-icon="close" aria-label="Очистити пошук" hidden></button></label></div>
+<div id="missions">
+<button id="daily" data-icon="goal">Завдання дня <b id="todayCount"></b></button>
+<button id="achieve" data-icon="cup">Досягнення <b id="badgeCount"></b></button>
+<button id="pocket" title="Відкрити магазин"></button></div>
 <section id="list" aria-label="Ігри"></section>
 </main>
 <dialog id="pop" aria-labelledby="popTitle"><div class="row"><h3 id="popTitle"></h3><button class="square" id="close" data-icon="close" aria-label="Закрити"></button></div><div id="details"></div></dialog>
-<section id="player" aria-label="Гра" hidden><div class="pbar"><button id="back" data-icon="back" aria-label="До колекції"><span>До колекції</span></button><b id="now"></b><label class="volumeBox"><span id="volIcon"></span><input type="range" min="0" max="100" step="1" id="loud" aria-label="Гучність гри"><span id="percent"></span></label><div class="pTools"><button id="wallet"></button><button id="menu" aria-label="Меню гри" title="Меню гри" class="square" data-icon="menu"></button><button id="expand" aria-label="На весь екран" title="На весь екран" class="square" data-icon="expand"></button></div></div><div id="mount"></div></section>
+<section id="player" aria-label="Гра" hidden><div class="pbar"><button id="back" data-icon="back" aria-label="До колекції"><span>До колекції</span></button><b id="now"></b><label class="volumeBox"><span id="volIcon"></span><input type="range" min="0" max="100" step="1" id="loud" aria-label="Гучність гри"><span id="percent"></span></label><div class="pTools"><button id="wallet"></button><button id="menu" aria-label="Меню гри" title="Меню гри" class="square" data-icon="menu"></button><button id="expand" aria-label="На весь екран" title="На весь екран" class="square" data-icon="expand"></button></div></div><div id="mount"></div><div id="dayToast" role="status" hidden></div></section>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -222,8 +340,16 @@ const games=[{
  keys:[['Рівень','1 2 3'],['Рух','W A S D'],['Пауза','P'],['Спочатку','R'],['Звук','M']],
  touch:'Веди пальцем по полю або натискай стрілки. Під час повороту телефона гра стає на паузу.',
  open:openChase
+},{
+ id:'airmail',title:'Нічний рейс',kind:'Політ',players:'1 гравець',score:'night.best',audio:'night.sound',tags:'ніч київ літак аркада кур’єр політ посилки авіапошта',
+ desc:'Пілотуй літак над нічним Києвом. Збирай посилки й оминай червоні повітряні кулі.',
+ rules:'Кожна посилка дає очко. За кожні три посилки в одному рейсі ти заробляєш монету. За кожні п’ять поспіль — ще й діамант. Пропуск або удар об кулю перериває серію. У тебе три життя. Три пропущені поспіль посилки або зіткнення з кулею забирають одне життя. Рекорди 10 і 25 відкривають нові кольори літака.',
+ keys:[['Набрати висоту','Пробіл W ↑'],['Знизитися','Відпустити'],['Пауза','P'],['Спочатку','R'],['Звук','M']],
+ touch:'На телефоні утримуй палець на полі, щоб піднятися. Відпусти, щоб знизитися.',
+ open:openFlight
 }];
 const icons={
+ goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 21 3m-3 0v3h3"/>',
  grid:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
  heart:'<path d="M20.7 4.9C18.1 2.3 14 3 12 6.1 10 3 5.9 2.3 3.3 4.9c-2.7 2.7-2 6.3.2 8.5l8.5 8.1 8.5-8.1c2.2-2.2 2.9-5.8.2-8.5Z"/>',
  cup:'<path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2v2a6 6 0 0 0 6 6m10-8h4v2a6 6 0 0 1-6 6m-4 2v5m-5 1h10"/>',
@@ -242,6 +368,8 @@ const icons={
 const ico=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>';
 document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',ico(b.dataset.icon)));
 const font={
+ 'Ч':[99,99,99,99,127,63,3,3,3],'И':[99,99,103,111,123,115,99,99,99],'Й':[28,0,99,103,111,123,115,99,99],
+ 'Р':[126,127,99,99,127,126,96,96,96],'Е':[127,127,96,126,126,96,96,127,127],'С':[62,127,99,96,96,96,99,127,62],
  'П':[127,127,99,99,99,99,99,99,99],'О':[62,127,99,99,99,99,99,127,62],'Т':[126,126,24,24,24,24,24,24,24],
  'У':[99,99,99,99,127,63,3,127,126],'Ж':[85,85,85,62,28,62,85,85,85],'Н':[99,99,99,127,127,99,99,99,99],
  'А':[28,62,119,99,99,127,127,99,99],'М':[99,119,127,127,107,99,99,99,99],'Б':[127,127,96,126,127,99,99,127,126],
@@ -272,12 +400,14 @@ function pixelText(cv,lines,brand=false){
 const memory={};
 const projectURL='https://oiejipbhiezcuxvkncpm.supabase.co',publishable='sb_publishable_GwkqgjE4psb2z6DSywfvvA_1VXdzBhQ';
 const account=$('account');
-const syncedKey=k=>/^dnipro\.(best(\.[13])?|wallet\.[123]|skin\.lead\.[a-z]+|win\.full-1)$/.test(k);
+const syncedKey=k=>k==='night.best'||/^dnipro\.(best(\.[13])?|wallet\.[123]|skin\.lead\.[a-z]+|win\.full-1)$/.test(k);
 let cloud=null,client=null,booting=false,busy=false,timer,queued=false,notice='',userId='',loginName='';
 const numberOf=x=>Number.isSafeInteger(x)&&x>0?x:0;
 function mergeSave(a={},b={}){
- const out={devices:{},records:{},owned:{}};
+ const out={devices:{},records:{},owned:{},flight:0,daily:{key:dayKey(),scores:[0,0]}};
  for(const data of [a,b]){
+  out.flight=Math.max(out.flight,numberOf(data.flight));
+  if(data.daily?.key===out.daily.key)for(let i=0;i<2;i++)out.daily.scores[i]=Math.max(out.daily.scores[i],numberOf(data.daily.scores?.[i]));
   for(const [id,counts] of Object.entries(data.devices||{})){
    if(!/^[a-f0-9-]{36}$/.test(id))continue;
    out.devices[id]=[0,1,2].map(i=>Math.max(numberOf(counts?.[i]),out.devices[id]?.[i]||0))
@@ -288,6 +418,7 @@ function mergeSave(a={},b={}){
  return out
 }
 function readProgress(k,d){
+ if(k==='night.best')return String(cloud.flight||0);
  if(k.startsWith('dnipro.best'))return String(cloud.records[k.split('.')[2]||2]||0);
  if(k.startsWith('dnipro.wallet.')){
   const n=Number(k.slice(-1));
@@ -300,6 +431,7 @@ function saveLocal(){
  try{localStorage.setItem('go.save.'+userId,JSON.stringify(cloud))}catch{}
 }
 function updateProgress(k,val){
+ if(k==='night.best')cloud.flight=Math.max(cloud.flight||0,+val);else
  if(k.startsWith('dnipro.best')){let n=k.split('.')[2]||2;cloud.records[n]=Math.max(cloud.records[n],+val)}
  else if(k.startsWith('dnipro.wallet.')){
   const diff=+val-Number(readProgress(k,0));
@@ -309,7 +441,7 @@ function updateProgress(k,val){
  saveLocal();queued=true;clearTimeout(timer);timer=setTimeout(syncNow,800)
 }
 function guestScores(){
- const records={};for(const n of [1,2,3])records[n]=points(games[0],n);return {records}
+ const records={};for(const n of [1,2,3])records[n]=points(games[0],n);return {records,flight:points(games[1],2)}
 }
 function reflect(){
  account.title=cloud?'Профіль · '+loginName:'Увійти через GitHub';
@@ -405,6 +537,7 @@ function setLike(b,g){
  let is=prefs.has(g.id);b.title=is?'Вилучити з обраного':'Додати в обране';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(is))
 }
 function render(){
+ dashboard();
  let q=$('query').value.trim().toLocaleLowerCase('uk');$('clear').hidden=!$('query').value;$('shortcut').hidden=!$('clear').hidden;
  $('all').classList.toggle('active',tab==='all');$('fav').classList.toggle('active',tab==='fav');
  for(let k of ['all','fav'])$(k).setAttribute('aria-pressed',String(tab===k));
@@ -419,7 +552,11 @@ function render(){
   let card=document.createElement('article');card.className='card';
   card.innerHTML='<div class="scene"><div class="art" aria-hidden="true"></div><div class="copy"><div class="meta"><span class="tag">'+ico('alien')+g.kind+'</span><span class="players">'+ico('person')+g.players+'</span></div><h2></h2><p>'+g.desc+'</p><div class="actions"><button class="play">'+ico('play')+'Грати</button><button class="like">'+ico('heart')+'</button></div></div></div><div class="under"><div class="stats">'+ico('cup')+'Мій рекорд <b>'+score(g)+'</b></div><div class="keys"><span>Рух</span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span class="opt">або</span><kbd class="opt">←</kbd><kbd class="opt">↑</kbd><kbd class="opt">↓</kbd><kbd class="opt">→</kbd></div><button class="how">'+ico('info')+'Як грати</button></div>';
   let h=card.querySelector('h2');h.setAttribute('aria-label',g.title);h.textContent=g.title;
-  if(g.id==='mobilizitsiia'){
+  if(g.id==='airmail'){
+   card.className='card flight';if(!g.cover)g.cover=flightCover();
+   card.querySelector('.keys').innerHTML='<span>Політ</span><kbd>Пробіл</kbd>'
+  }
+  if(g.id==='mobilizitsiia'||g.id==='airmail'){
    let cv=document.createElement('canvas');cv.className='pixel';cv.textContent=g.title;pixelText(cv,g.title.toUpperCase().split(' '));h.replaceChildren(cv)
   }
   if(g.cover)card.querySelector('.art').style.backgroundImage='url('+g.cover+')';
@@ -439,7 +576,7 @@ function how(g,b){
  show('Як грати','<p>'+g.rules+'</p>'+g.keys.map(([action,keys])=>'<div class="entry">'+action+'<span>'+keys.split(' ').map(k=>'<kbd>'+k+'</kbd>').join('')+(action==='Рух'?' або стрілки':'')+'</span></div>').join('')+'<p>'+g.touch+'</p><button class="play">'+ico('play')+'Грати</button>');
  $('details').querySelector('button').onclick=()=>{pop.close();launch(g,b)}
 }
-$('records').onclick=()=>show('Мої рекорди',games.map(g=>'<p>'+g.title+'</p>'+difficulty.map((v,i)=>'<div class="entry">'+ico('cup')+'<div>Рівень '+(i+1)+'<br><small>'+v.text+'</small></div><b class="points">'+points(g,i+1)+'</b></div>').join('')).join(''));
+$('records').onclick=()=>show('Мої рекорди',games.map(g=>g.id==='airmail'?'<p>'+g.title+'</p><div class="entry">'+ico('cup')+' Посилок за рейс <b class="points">'+points(g,2)+'</b></div>':'<p>'+g.title+'</p>'+difficulty.map((v,i)=>'<div class="entry">'+ico('cup')+'<div>Рівень '+(i+1)+'<br><small>'+v.text+'</small></div><b class="points">'+points(g,i+1)+'</b></div>').join('')).join(''));
 const rewards=[
  ['Батончик «Джек»',['............','............','111111111111','123333333321','124444454421','124444454421','124454454421','124455554421','126666666621','111111111111','............','............'],['','#401736','#ffae29','#ff9364','#e6243b','#fffaab','#a71533']],
  ['Золота монета',['....1111....','..11222211..','.1223333221.','.1234444321.','123445544321','123435543321','123445544321','123445544321','.1234444321.','.1123333221.','..11222211..','....1111....'],['','#733609','#ffdc42','#bc620e','#ffac18','#fff9ab']],
@@ -514,7 +651,7 @@ $('shop').onclick=$('wallet').onclick=()=>{
 $('details').addEventListener('click',e=>{
  const btn=e.target.closest?.('[data-wear]');if(!btn||btn.disabled||!pop.open)return;
  const item=catalog[Number(btn.dataset.wear)],scroll=pop.scrollTop;
- if(wear(item)){$('details').innerHTML=showcase();pop.scrollTop=scroll;$('close').focus({preventScroll:true})}
+ if(wear(item)){dashboard();$('details').innerHTML=showcase();pop.scrollTop=scroll;$('close').focus({preventScroll:true})}
 });
 pop.onclose=()=>{pop.classList.remove('shopping');frame?.shopReturn()};
 
@@ -526,6 +663,399 @@ function showVolume(){
  $('volIcon').innerHTML=ico(muted?'off':'on')
 }
 showVolume();
+
+const dailyZone=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit'});
+const dayKey=()=>dailyZone.format(new Date()).replace(/-/g,'');
+function dayProgress(){
+ const key=dayKey();
+ if(cloud)return cloud.daily?.key===key?cloud.daily.scores.slice():[0,0];
+ return [0,1].map(i=>numberOf(+get('lm.day.'+key+'.'+i,0)))
+}
+function dailyScore(i,score){
+ const key=dayKey(),scores=dayProgress();
+ if(scores[i]>=score)return false;
+ const unlock=scores[i]<5&&score>=5;
+ scores[i]=score;
+ if(cloud){
+  cloud.daily={key,scores};
+  // A stable per-day reward entry deduplicates the same achievement on two devices.
+  if(unlock)cloud.devices['00000000-0000-4000-800'+i+'-0000'+key]=[0,5,0];
+  saveLocal();queued=true;clearTimeout(timer);timer=setTimeout(syncNow,800)
+ }else{
+  put('lm.day.'+key+'.'+i,score);
+  if(unlock)put('dnipro.wallet.2',balance(2)+5)
+ }
+ if(unlock&&i===0){
+  const toast=$('dayToast');toast.hidden=false;toast.textContent='Завдання дня · +5 монет';
+  clearTimeout(toast._timer);toast._timer=setTimeout(()=>toast.hidden=true,2400)
+ }
+ return unlock
+}
+function trophies(){
+ const [a,b,c]=[1,2,3].map(n=>points(games[0],n)),flight=points(games[1],2);
+ return [
+  ['Перший крок','Набери перше очко в будь-якій грі',Math.max(a,b,c,flight),1],
+  ['На всіх швидкостях','Набери 10 очок на рівні 2 у «Потужній мобілізіції»',b,10],
+  ['Наздоганяй!','Набери 15 очок на рівні 3 у «Потужній мобілізіції»',c,15],
+  ['Повний склад','Заповни поле на першому рівні',get('dnipro.win.full-1')==='1'?1:0,1],
+  ['Авіапошта','Збери 5 посилок за один рейс',flight,5],
+  ['М’ятне небо','Збери 10 посилок і відкрий колір «М’ята»',flight,10],
+  ['Вищий пілотаж','Збери 25 посилок і відкрий колір «Малина»',flight,25],
+  ['Колекціонер','Відкрий усі додаткові скіни героя',catalog.filter(i=>!i.free&&hasSkin(i)).length,catalog.length-1]
+ ]
+}
+function goalRow(name,desc,n,max,icon){
+ const ok=n>=max;
+ return '<div class="goalRow '+(ok?'got':'')+'"><div class="medal">'+ico(icon)+'</div><div><b>'+name+'</b><small>'+desc+'</small><progress value="'+Math.min(max,n)+'" max="'+max+'" aria-label="'+name+'"></progress></div><em>'+(ok?'✓':n+'/'+max)+'</em></div>'
+}
+function dashboard(){
+ const scores=dayProgress(),awards=trophies();
+ $('todayCount').textContent=scores.filter(x=>x>=5).length+' / 2';
+ $('badgeCount').textContent=awards.filter(x=>x[2]>=x[3]).length+' / '+awards.length;
+ $('pocket').innerHTML=[1,2,3].map(n=>'<span title="'+rewards[n-1][0]+'">'+jewel(n)+balance(n)+'</span>').join('');
+ $('pocket').setAttribute('aria-label','Відкрити магазин. Батончики '+balance(1)+', монети '+balance(2)+', діаманти '+balance(3));
+ if(pop.open&&$('goalList'))$('goalList').innerHTML=goalList(pop.dataset.section)
+}
+function goalList(section){
+ if(section==='badges')return trophies().map(row=>goalRow(...row,'cup')).join('');
+ return dayProgress().map((score,i)=>goalRow(games[i].title,i?'Збери 5 посилок за один рейс.':'Набери 5 очок за раунд на будь-якому рівні.',score,5,'goal')+
+  '<div class="dayAction"><span>'+jewel(2)+(score>=5?'5 монет зараховано':'+5 монет')+'</span><button data-start="'+i+'">Грати '+ico('play')+'</button></div>').join('')
+}
+function showGoals(section){
+ const badges=section==='badges';pop.dataset.section=section;
+ show(badges?'Досягнення':'Завдання дня','<p class="goalDesc">'+(badges?'Особисті відзнаки за рекорди й відкриті скіни.':'Нагороди зараховуються автоматично. Завдання оновлюються опівночі за київським часом.')+'</p><div id="goalList">'+goalList(section)+'</div>');
+ pop.scrollTop=0
+}
+$('daily').onclick=()=>showGoals('daily');$('achieve').onclick=()=>showGoals('badges');
+$('pocket').onclick=()=>$('shop').click();
+$('details').addEventListener('click',e=>{
+ let btn=e.target.closest?.('[data-start]');if(!btn||!pop.open)return;
+ const game=games[Number(btn.dataset.start)];pop.close();launch(game,$('daily'))
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!frame)dashboard()});
+
+// Pixel scenery and sprites shared by the shelf and the flight.
+function flightArt(c){
+ const rect=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+ function disk(x,y,r,k){
+  for(let j=-r;j<=r;j++){let dx=Math.round(Math.sqrt(r*r-j*j));rect(x-dx,y+j,2*dx+1,1,k)}
+ }
+ function line(x,y,u,v,k,z=1){
+  let n=Math.max(1,Math.ceil(Math.max(Math.abs(u-x),Math.abs(v-y))));
+  for(let i=0;i<=n;i++)rect(x+(u-x)*i/n,y+(v-y)*i/n,z,z,k)
+ }
+ function stamp(x,y,z,map,pal){
+  map.forEach((row,j)=>{for(let i=0;i<row.length;i++)if(pal[row[i]])rect(x+i*z,y+j*z,z,z,pal[row[i]])})
+ }
+ function glow(x,y,r,color){
+  const a=c.createRadialGradient(x,y,0,x,y,r);
+  a.addColorStop(0,color);a.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,a)
+ }
+ function star(x,y,n,col){rect(x-n,y,2*n+1,1,col);rect(x,y-n,1,2*n+1,col);rect(x,y,1,1,'#fffef8')}
+ function sky(w,h,t,cover=false){
+  let seed=2224,r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  const water=Math.round(h*.855),mx=Math.round(w*.72),my=Math.round(h*.26),rad=Math.round(Math.min(w,h)*.125);
+  let g=c.createLinearGradient(0,0,0,h);
+  ['#100f39','#292371','#5242ab','#c359a3','#ff966d','#432670'].forEach((v,i)=>g.addColorStop(i/5,v));rect(0,0,w,h,g);
+  for(let i=0;i<Math.floor(w*h/460);i++){
+   const x=(r()*w+w-t*1.5%w)%w,y=r()*h*.62;
+   if(i%14===0)star(x,y,i%3?1:2,'#ffc799');
+   else rect(x,y,1,1,i%2?'#f2c6fe':'#9981ea')
+  }
+  glow(mx,my,rad*2.7,'#f9bdfb96');disk(mx,my,rad+2,'#fde5d4');disk(mx,my,rad,'#fff5cd');
+  for(let [dx,dy,d] of [[-.44,-.52,.14],[-.65,-.21,.08],[.45,.25,.18],[.22,.48,.1],[-.28,.54,.12]])disk(mx+dx*rad,my+dy*rad,Math.round(rad*d),'#ffdfbc');
+  for(let i=0;i<13;i++){
+   let x=(r()*(w+160)+w+160-(t*6)%(w+160))%(w+160)-90,y=h*(.21+r()*.46);
+   for(let j=0;j<5;j++)rect(x+r()*34,y-j*2,26+r()*51-j*5,2,j===0?'#ffafbb80':'#db95ee44')
+  }
+  for(let i=0;i<3;i++){let x=w*(.08+i*.32),y=h*(.1+(i%2)*.19);line(x,y,x+21,y-9,'#bcb0fc80');star(x,y,1,'#fff5de')}
+  // Three depth planes of rooftops, warm windows and distant domes.
+  for(let j=0;j<3;j++){
+   let col=['#894489','#4c327a','#251f57'][j],period=Math.ceil(w/19)*19;
+   for(let i=0;i<period/19;i++){
+    let x=((i*19+period-t*(4+j*6)%period)%period)-9,hh=Math.floor((.065+r()*.19-j*.025)*h),y=water-hh;
+    let ww=13+Math.floor(r()*8);
+    for(let a of [x,x+period]){
+     rect(a,y,ww,hh,col);rect(a+4,y-3,8,4,col);
+     rect(a,y,2,hh,'#f5a9bc24');
+     if(i%6===2){rect(a+6,y-12,1,11,col);rect(a+6,y-12,1,2,'#ffc397')}
+    }
+    for(let b=4;b<hh-3;b+=5)for(let u=3;u<ww-2;u+=4){
+     const light=r();if(light>.52)for(let a of [x,x+period])rect(a+u,y+b,2,2,light>.84?'#ffce83':j===2?'#b066bc':'#df81a5')
+    }
+   }
+  }
+  let cx=((w*.22+w+130-t*8%(w+130))%(w+130))-26;
+  for(let j=-2;j<=2;j++){
+   let x=cx+j*14,y=water-Math.floor(h*.245)+Math.abs(j)*8;
+   const k='#302057';rect(x-7,y,15,water-y,k);rect(x-4,y-9,9,12,k);
+   for(let i=-1;i<=1;i++)rect(x+i*4,y+3,2,7,'#ffb169');
+   disk(x,y-12,6,k);line(x-5,y-15,x,y-22,k,2);line(x+5,y-15,x,y-22,k,2);
+   rect(x-2,y-19,5,7,k);rect(x,y-27,1,9,'#ffdb80');rect(x-2,y-25,5,1,'#ffda7c');line(x-5,y-14,x-1,y-19,'#ffd277');rect(x-6,y-7,12,2,'#d98964')
+  }
+  g=c.createLinearGradient(0,water,0,h);g.addColorStop(0,'#6544ae');g.addColorStop(1,'#151643');rect(0,water,w,h-water,g);
+  for(let i=0;i<w*.8;i++){
+   let y=r()*(h-water),x=i%4?r()*w:mx+(r()-.5)*(rad+y*1.2);
+   rect(x+Math.sin(t*2+y)*3,water+y,1+r()*13,1,i%4?['#8a65da','#35316e','#ed75ae'][i%3]:'#ffbe8e')
+  }
+  let deck=water-6,k='#151436';
+  for(let x=-120-Math.floor(t*23%120);x<w+130;x+=120){
+   rect(x,deck-32,5,43,k);rect(x-2,deck+7,9,3,k);
+   line(x+2,deck-32,x+54,deck,k);line(x+2,deck-32,x-51,deck,k);
+   for(let d=-36;d<=36;d+=9){let top=deck-30+Math.abs(d)*.59;rect(x+d+2,top,1,deck-top,k)}
+   rect(x+1,deck-34,3,2,'#ff7870');
+   for(let d=0;d<120;d+=12){rect(x+d,deck-5,1,5,k);rect(x+d-1,deck-6,3,1,'#ffe9a1');glow(x+d,deck-6,4,'#ffac645b')}
+  }
+  rect(0,deck,w,4,k);rect(0,deck,w,1,'#ff9984');
+  if(!cover)rect(0,0,w,h,'#100c321f')
+ }
+ function plane(x,y,z,t,style=0){
+  const colors=[['#ff6c33','#d33733','#ffbc3d'],['#2eeacc','#177caa','#a4ffce'],['#ff67b1','#ab2881','#ffd5e6']][style];
+  c.save();c.translate(Math.round(x),Math.round(y));c.scale(z,z);
+  const dark='#161434';
+  // Tail streamers and spinning propeller.
+  for(let j=0;j<3;j++)for(let i=0;i<9;i++){
+   rect(-17-i*2,-1+j*2+Math.round(Math.sin(i*.6+t*11)),2,1,['#ffdb5b','#ff7771','#ec9bff'][j]+(i>4?'60':'cf'))
+  }
+  let length=[9,6,2,6][Math.floor(t*22)%4];
+  rect(16,-length,1,2*length+1,'#d9ecff');rect(15,-length,1,length,'#95e9ff');rect(17,1,1,length,'#85beff');
+  stamp(-17,-10,1,[
+   '..................kkkkkk.........',
+   '................kkffffbbk........',
+   '..kkkk.........kffbbbgddbk.......',
+   '.kfffkk.......kffbbbggdddk.......',
+   '.kyyyrrk.....kbbbbgggddddkk......',
+   '.krrryrrk..kkkkkkkkkkkkkkkkkk....',
+   '..krrkrrrkkffffffffffffffyyyrk...',
+   '..krrrrryyyyyyyyyyyyyyyyyyyrrrk..',
+   '...krrrrrrrrrrrrrrrrrrrrrrrrrrkk.',
+   'kkkkkyyfffffffffffffffffffrrrkkfk',
+   'kffffffyyyyyyyyykkkkkkkkkrrrrkkfk',
+   '.kkkkkkrrrrrrrkkfffyyyykrroookkk.',
+   '.......kkkoookffyyyyyrkoooook....',
+   '..........kkkyyyyyrrrkookkkk.....',
+   '...........kyyyrrrrrkdk..........',
+   '..........kyrrrrrrrk.kkk.........',
+   '.........krrrrroook.kgggk........',
+   '........krrrrroook..kgfgk........',
+   '........kkkkkkkkk....kkk.........'
+  ],{k:dark,f:'#fffae3',y:colors[2],r:colors[0],o:colors[1],b:'#77eafa',d:'#26548d',g:'#477abd'});
+  c.restore()
+ }
+ function parcel(x,y,z){
+  glow(x,y,z*16,'#ffcb3970');
+  stamp(x-7*z,y-7*z,z,[
+   '....kkk.kkk....','...kfyykyyfk...','...kyykykyyk...','..kkkkkkkkkkk..',
+   '.kffffyyfffffk.','.kyyyyrfryyyyk.','.kkkkkkkkkkkkk.','..kyyyrfryyyk..','..kyyyrfryyok..','..kyyyrfryyok..','..kooorfroook..','..kooorfroook..','..kkkkkkkkkkk..'
+  ],{k:'#311735',f:'#fff5be',y:'#ffc83d',o:'#ea731d',r:'#e83948'})
+ }
+ function balloon(x,y,z,t){
+  glow(x,y,z*20,'#ff39624f');
+  stamp(x-9*z,y-12*z,z,[
+   '......kkkkkk......','....kkffwwrrkk....','...kffwwwwrrrrk...','..kffwrwwwrrrokk..',
+   '.kffrrrwwrrrrrook.','.kfrkkkkkkkkrrrok.','kfrrkkkkkkkkkrrrok','krrkkffkkkffkkrook',
+   'krrkkkffkffkkkrook','krrkkkkfffkkkkrook','krrkkkffkffkkkrook','krrkkffkkkffkkrook',
+   '.krrkkkkkkkkkrook.','.krrrkkkkkkkroook.','..krrrrrwrrooook..','...kroorwrooook...',
+   '....kroowooook....','.....kkkoookk.....','......k.kk.k......','......k....k......',
+   '......kkkkkk......','......kyyyyk......','......koorok......','......kkkkkk......'
+  ],{k:'#241433',w:'#ff7e8b',r:'#ff3050',o:'#ac1749',f:'#fff6ee',y:'#ffb948'});
+  if(Math.sin(7*t)>0)star(x,y-13*z,z,'#ff6471')
+ }
+ return {sky,plane,parcel,balloon,rect,star,glow,disk}
+}
+function flightCover(){
+ const cv=document.createElement('canvas');cv.width=404;cv.height=240;
+ const a=flightArt(cv.getContext('2d'));a.sky(404,240,0,true);
+ for(let i=0;i<4;i++){a.star(215+i*13,108-i*6,i%2+1,'#ffe886')}
+ a.balloon(349,130,2,1);a.parcel(267,83,2);a.parcel(309,59,1);
+ a.plane(155,114,3,0);return cv.toDataURL()
+}
+
+function openFlight(host,session){
+ host.innerHTML='<div id="air" tabindex="-1" aria-label="Нічний рейс"><canvas aria-label="Літак, посилки й червоні кулі"></canvas><div class="airHud"><div id="airLife"></div><div id="airPts" aria-live="polite"></div><button id="airPause" class="square" aria-label="Пауза">Ⅱ</button></div><div id="airNote" role="status"></div><div id="airPanel"></div><div id="airHint">Утримуй екран або пробіл</div></div>';
+ const root=$('air'),cv=root.querySelector('canvas'),c=cv.getContext('2d'),a=flightArt(c),panel=$('airPanel'),pauseBtn=$('airPause'),hint=$('airHint'),note=$('airNote');
+ const scenery=document.createElement('canvas'),bg=flightArt(scenery.getContext('2d'));
+ const off=[],on=(el,key,f)=>{el.addEventListener(key,f);off.push(()=>el.removeEventListener(key,f))};
+ const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+ let mode='home',w=0,h=0,x=0,y=.48,vy=0,lo,hi,items=[],particles=[],hearts=3,points=0,chain=0,earned=0,bonus=0,t=0,skyTime=0,prev=0,raf,skyAge=1,spawnIn=0,lastY=.47,immune=0,held=false,pressKey=false,ctx,master,noticeUntil=0,ended=false;
+ let misses=0;
+ const best=()=>session.bestFor(2),paintKey='night.style.'+(userId||'guest');
+ let style=[0,1,2].includes(+get(paintKey))?+get(paintKey):0;
+ if(best()<[0,10,25][style])style=0;
+ const sound=()=>{
+  try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination)}
+   master.gain.value=muted?0:loud/100;ctx.resume().catch(()=>{})
+  }catch{}
+ };
+ function tone(freq,len=.13,wait=0,kind='triangle'){
+  if(!ctx||!master||muted)return;
+  let src=ctx.createOscillator(),v=ctx.createGain(),now=ctx.currentTime+wait;
+  src.type=kind;src.frequency.setValueAtTime(freq,now);v.gain.setValueAtTime(.16,now);v.gain.exponentialRampToValueAtTime(.001,now+len);
+  src.connect(v);v.connect(master);src.start(now);src.stop(now+len+.02)
+ }
+ function volume(v){
+  if(v>0){loud=v;put('gameon.volume',v)}
+  session.volume(v>0);sound();showVolume()
+ }
+ on(slider,'input',()=>volume(+slider.value));on(slider,'pointerup',()=>root.focus({preventScroll:true}));
+ function hud(){
+  $('airLife').innerHTML='<span aria-label="Життя '+hearts+' з 3">'+'♥'.repeat(hearts)+'<i>'+'♥'.repeat(3-hearts)+'</i></span>';
+  $('airPts').innerHTML='<b>'+points+'</b> <span> / '+best()+'</span>'+(chain>=2?'<small>×'+chain+'</small>':'');
+  wallet(2)
+ }
+ function notify(text){
+  note.textContent=text;noticeUntil=t+1.25;note.hidden=false
+ }
+ function view(next){
+  mode=next;held=pressKey=false;panel.hidden=next==='fly';pauseBtn.hidden=next!=='fly';hint.hidden=next!=='fly'||t>4;
+  note.hidden=true;hud();
+  if(next==='fly'){root.focus({preventScroll:true});return}
+  const home=next==='home',over=next==='over';
+  panel.innerHTML='<div class="airCard"><div class="airKicker">'+(home?'КИЇВ  •  АВІАПОШТА':over?'РЕЙС ЗАВЕРШЕНО':'РЕЙС ПРИЗУПИНЕНО')+'</div><h2>'+(home?'Нічний рейс':over?'Посилки · '+points:'Пауза')+'</h2>'+
+   (home?'<p>Збирай посилки. Удар об кулю або три пропуски поспіль коштують життя.</p><div class="flightRates"><span>3 посилки '+jewel(2)+' +1</span><span>5 поспіль '+jewel(3)+' +1</span></div><div class="hangar" aria-label="Колір літака"></div>':
+    '<div class="flightPay">'+jewel(2)+' +'+earned+' &nbsp; '+jewel(3)+' +'+bonus+'</div><p>Рекорд · '+best()+'</p>')+
+   '<button class="play" id="airStart">'+ico('play')+(home?'Злетіти':over?'Ще раз':'Продовжити')+'</button>'+
+   (home?'<small>Утримуй екран або пробіл, щоб набрати висоту. Відпусти, щоб знизитися.</small>':'<button class="airHome">До ангара</button>')+'</div>';
+  if(home){
+   const rack=panel.querySelector('.hangar');
+   [0,10,25].forEach((n,i)=>{
+    let b=document.createElement('button'),v=document.createElement('canvas');v.width=84;v.height=42;
+    flightArt(v.getContext('2d')).plane(45,22,2,0,i);
+    b.append(v);b.setAttribute('aria-pressed',style===i);b.disabled=n>best();
+    b.title=['Бурштин','М’ята','Малина'][i]+(b.disabled?' · Рекорд '+n:'');b.setAttribute('aria-label',b.title);
+    let tag=document.createElement('span');tag.textContent=b.disabled?'від '+n:style===i?'Обрано':b.title;b.append(tag);
+    b.onclick=()=>{style=i;put(paintKey,style);view('home');rackFocus(i)};
+    rack.append(b)
+   })
+  }else panel.querySelector('.airHome').onclick=()=>view('home');
+  $('airStart').onclick=()=>start();
+  function rackFocus(i){panel.querySelector('.hangar').children[i].focus({preventScroll:true})}
+ }
+ function start(){
+  if(mode==='fly')return;
+  if(mode!=='pause'){
+   items=[];particles=[];t=0;hearts=3;points=chain=earned=bonus=immune=vy=misses=0;y=.48;lastY=y;spawnIn=.25;
+   items.push({x:.63,y:.48,bad:false})
+  }
+  sound();tone(440);tone(660,.16,.1);view('fly')
+ }
+ function pause(){if(mode==='fly')view('pause')}
+ function resize(){
+  const width=host.clientWidth,height=host.clientHeight;
+  if(!width||!height)return;
+  const scale=Math.min(width/238,height/245,Math.max(1,height/302));
+  w=cv.width=scenery.width=Math.round(width/scale);h=cv.height=scenery.height=Math.round(height/scale);
+  x=Math.round(w*.21);lo=Math.max(.14,Math.min(.28,56/height+14/h));hi=.87;skyAge=1;
+  if(mode==='fly'&&!pop.open)pause()
+ }
+ function burst(px,py,hit){
+  for(let j=0;j<19;j++){let r=Math.random()*Math.PI*2,v=20+Math.random()*59;
+   particles.push({x:px,y:py,dx:Math.cos(r)*v,dy:Math.sin(r)*v,life:.28+Math.random()*.33,col:hit?['#ff4e76','#fff','#ff8b51'][j%3]:['#ffe342','#fff6a9','#fff'][j%3]})}
+ }
+ function catchBox(){
+  misses=0;points++;chain++;session.record(points,2);const daily=dailyScore(1,points);
+  let text='';
+  if(points%3===0){put('dnipro.wallet.2',balance(2)+1);earned++;text='+1 монета'}
+  if(chain%5===0){put('dnipro.wallet.3',balance(3)+1);bonus++;text+=(text?' · ':'')+'+1 діамант'}
+  if(points===10||points===25)text='Відкрито колір «'+(points===10?'М’ята':'Малина')+'»';
+  if(daily){earned+=5;text='Завдання дня · +5 монет'}
+  if(text)notify(text);
+  tone(620+chain%5*56);tone(960,.16,.055);hud()
+ }
+ function damage(reason){
+  hearts--;misses=chain=0;immune=1.55;
+  tone(125,.26,0,'sawtooth');tone(82,.32,.07);hud();
+  if(!hearts){view('over');if(cloud)syncNow();return}
+  notify(reason+' · −1 ♥')
+ }
+ function step(dt){
+  t+=dt;immune=Math.max(0,immune-dt);
+  if(t>noticeUntil)note.hidden=true;
+  if(t>3)hint.hidden=true;
+  const lift=held||pressKey;
+  vy+=((lift?-.57:.44)-vy)*(1-Math.exp(-dt*8));
+  y=clamp(y+vy*dt,lo,hi);
+  if(y===lo||y===hi)vy=0;
+  const speed=.295+Math.min(.122,t*.0022);
+  spawnIn-=dt;
+  if(spawnIn<=0){
+   spawnIn=1.42-Math.min(.32,t*.005);
+   const delta=.095+Math.random()*.14;
+   lastY=clamp(lastY+(lastY>hi-.135?-delta:lastY<lo+.135?delta:Math.random()<.5?delta:-delta),lo+.075,hi-.075);
+   items.push({x:1.09,y:lastY,bad:false});
+   if(t>2){
+    let pos=lastY>(lo+hi)/2?lastY-.245:lastY+.245;
+    items.push({x:1.09,y:pos,bad:true})
+   }
+  }
+  for(let it of items){
+   it.x-=speed*dt;
+   const dx=Math.abs(it.x*w-x),dy=Math.abs((it.y-y)*h);
+   if(it.bad){
+    if(immune<=0&&dx<20&&dy<15){
+     burst(it.x*w,it.y*h,true);it.gone=true;damage('Зіткнення');
+     if(!hearts)return
+    }
+   }else if(dx<26&&dy<Math.max(19,h*.059)){
+    it.gone=true;burst(it.x*w,it.y*h,false);catchBox()
+   }else if(!it.missed&&it.x*w<x-27){
+    it.missed=true;chain=0;
+    if(immune<=0){
+     misses++;
+     if(misses>=3){damage('Три пропуски');if(!hearts)return}
+     else notify(misses===2?'Ще один пропуск — мінус життя':'Пропуск · 1 з 3')
+    }
+    hud()
+   }
+  }
+  items=items.filter(i=>!i.gone&&i.x>-.12);
+  particles=particles.filter(p=>{p.life-=dt;p.x+=p.dx*dt;p.y+=p.dy*dt;p.dy+=dt*96;return p.life>0})
+ }
+ function animate(now){
+  if(ended)return;
+  let dt=prev?Math.min(.08,(now-prev)/1000):0;prev=now;
+  if(mode==='fly'||mode==='home'){skyTime+=dt;skyAge+=dt}
+  if(skyAge>.06){bg.sky(w,h,skyTime);skyAge=0}
+  if(mode==='fly')while(dt>0&&mode==='fly'){let u=Math.min(dt,.012);step(u);dt-=u}
+  c.drawImage(scenery,0,0);
+  if(mode!=='home'){
+   for(let i of items){
+    const px=i.x*w,py=i.y*h;
+    if(i.bad)a.balloon(px,py,1,t);
+    else{a.parcel(px,py,1);a.star(px+10,py-7,Math.floor(1+Math.sin(t*5)), '#ffea89')}
+   }
+   for(let p of particles)a.rect(p.x,p.y,p.life>.22?3:1,2,p.col);
+   if(!immune||Math.floor(t*11)%3){
+    c.save();c.translate(x,Math.round(y*h));c.rotate(vy*.4);a.plane(0,0,1,t,style);c.restore()
+   }
+  }
+  raf=requestAnimationFrame(animate)
+ }
+ function key(e){
+  if(pop.open||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.target===slider&&e.code!=='KeyP')return;
+  if(e.target?.tagName==='BUTTON'&&['Space','Enter'].includes(e.code))return;
+  if(['Space','ArrowUp','KeyW'].includes(e.code)){
+   e.preventDefault();if(!e.repeat){if(mode!=='fly')start();pressKey=true}
+  }else if(!e.repeat){
+   if(e.code==='KeyP'||e.code==='Escape'){if(mode==='pause')start();else pause()}
+   if(e.code==='KeyR'){if(mode!=='home'){mode='over';start()}}
+   if(e.code==='KeyM')volume(muted?loud:0)
+  }
+ }
+ on(window,'keydown',key);
+ on(window,'keyup',e=>{if(['Space','ArrowUp','KeyW'].includes(e.code))pressKey=false});
+ on(cv,'pointerdown',e=>{if(mode!=='fly'||!e.isPrimary)return;e.preventDefault();root.focus({preventScroll:true});cv.setPointerCapture(e.pointerId);held=true});
+ for(let k of ['pointerup','pointercancel','lostpointercapture'])on(cv,k,e=>{if(e.isPrimary)held=false});
+ on(window,'blur',pause);on(document,'visibilitychange',()=>{if(document.hidden)pause()});
+ pauseBtn.onclick=pause;
+ const ob=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{if(host.clientWidth!==lastW||host.clientHeight!==lastH){lastW=host.clientWidth;lastH=host.clientHeight;resize()}}):null;
+ let lastW=host.clientWidth,lastH=host.clientHeight;
+ if(ob)ob.observe(host);else on(window,'resize',resize);
+ resize();view('home');showVolume();raf=requestAnimationFrame(animate);
+ return {focus(){root.focus({preventScroll:true})},menu(){view('home')},refreshWallet(){hud()},shopPause:pause,shopReturn(){root.focus({preventScroll:true})},
+  remove(){ended=true;cancelAnimationFrame(raf);ob?.disconnect();off.forEach(f=>f());ctx?.close().catch(()=>{});host.replaceChildren()}}
+}
 
 function openChase(host,session){
  'use strict';
@@ -1516,7 +2046,7 @@ function tick(){
   // The new uniform appears directly behind the leader, retaining this runner's face.
   g.team.push({...old[0],trail:g.dir,face:h.face,v:g.runner.v},...old.slice(1));
   g.from=[old[0],g.runner,...old.slice(1)];
-  g.hit={...h};g.flash=.78;g.hold=.25;g.score++;put('dnipro.wallet.'+level,balance(level)+1);wallet(level);
+  g.hit={...h};g.flash=.78;g.hold=.25;g.score++;dailyScore(0,g.score);put('dnipro.wallet.'+level,balance(level)+1);wallet(level);
   g.runner=null;g.prev=null;
   if(g.score>best){best=g.score;g.fresh=true;session.record(best,level)}
   say.textContent='Мобілізовано '+g.score;speak(1);
@@ -2017,10 +2547,10 @@ function launch(g,from){if(booting){show("Акаунт LevaMcLovin","<p>Пере
  frame.focus();
  try{history.pushState({play:g.id},'','#play-'+g.id)}catch{}
 }
-function leave(){if(cloud)syncNow();
+function leave(){$('dayToast').hidden=true;if(cloud)syncNow();
  if(!frame)return;
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
- frame.remove();frame=null;current=null;$('player').hidden=true;document.body.classList.remove('playing');document.documentElement.classList.remove('playing');render();document.querySelector('.play')?.focus({preventScroll:true})
+ frame.remove();frame=null;current=null;$('player').hidden=true;document.body.classList.remove('playing');document.documentElement.classList.remove('playing');render();(Array.from(document.querySelectorAll('#list .play')).find(b=>b.getAttribute('aria-label')===anchor?.getAttribute('aria-label'))||document.querySelector('#list .play'))?.focus({preventScroll:true})
 }
 window.addEventListener('popstate',leave);
 $('back').onclick=()=>{leave();if(history.state?.play)history.back()};
@@ -2029,7 +2559,7 @@ $('expand').hidden=!document.fullscreenEnabled;
 $('expand').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('player').requestFullscreen()}catch{}frame?.focus()};
 document.addEventListener('fullscreenchange',()=>{$('expand').title=document.fullscreenElement?'Вийти з повного екрана':'На весь екран';$('expand').setAttribute('aria-label',$('expand').title)});
 window.addEventListener('keydown',e=>{
- if(frame||pop.open)return;
+ if(frame||pop.open||$('introLM')?.open)return;
  if(e.key==='/'&&document.activeElement!==$('query')&&!e.ctrlKey){e.preventDefault();$('query').focus()}
  if(e.key==='Escape'&&document.activeElement===$('query')){select(tab);$('query').blur()}
 });
@@ -2056,7 +2586,10 @@ function backdrop(){
  }
 }
 if(typeof ResizeObserver==='function')new ResizeObserver(backdrop).observe(document.body);else{backdrop();window.addEventListener('resize',backdrop)}
-if(typeof location!=="undefined")initAccount();
+if(typeof location!=="undefined"){
+ initAccount();
+ let seenDay=dayKey();setInterval(()=>{if(dayKey()!==seenDay){seenDay=dayKey();dashboard()}},30000)
+}
 </script>
 <style>
 #introLM{margin:auto;box-sizing:border-box;width:min(540px,94vw);max-height:92dvh;overflow:auto;padding:clamp(18px,4vw,32px);background:#201937;color:#faf8ff;border:2px solid #8062ca;border-radius:20px;box-shadow:0 12px 0 #100c21;font:16px/1.45 system-ui;text-align:left}
