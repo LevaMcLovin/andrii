@@ -349,9 +349,9 @@ const games=[{
  open:openChase
 },{
 
- id:'airmail',title:'Я за мир',kind:'Аркада',players:'1 гравець',score:'night.best',audio:'night.sound',tags:'ніч москва шахед shahed дрон аркада політ знижено wb wildberries',
- desc:'Лети над нічною Москвою. Прослизай між вежами Wildberries і червоним пунктиром.',
- rules:'Одне натискання підкидає шахед угору. Між натисканнями він падає. Пролети крізь проміжок — дрон автоматично скине бомбу на вежу WB, а лічильник «Знижено» зросте на 1. Зачепиш пунктир — прилетить ракета. Удар об вежу або падіння теж завершують політ. За кожні 3 вежі за політ отримаєш монету, за 5 — діамант. Рекорди 10 і 25 відкривають нові кольори дрона.',
+ id:'airmail',title:'Я за мир',kind:'Аркада',players:'1 гравець',score:'night.best',audio:'night.sound',tags:'ніч москва лютий liutyi український дрон аркада політ знижено wb wildberries',
+ desc:'Керуй дроном «Лютий» над нічною Москвою. Лети між вежами Wildberries і червоним пунктиром.',
+ rules:'Одне натискання підкидає дрон «Лютий» угору. Між натисканнями він падає. Пролети крізь проміжок — дрон автоматично скине бомбу на вежу WB, а лічильник «Знижено» зросте на 1. Зачепиш пунктир — прилетить ракета. Удар об вежу або падіння теж завершують політ. За кожні 3 вежі за політ отримаєш монету, за 5 — діамант. Рекорди 10 і 25 відкривають нові кольори дрона.',
  keys:[['Підкинути дрон','Пробіл W ↑'],['Пауза','P'],['Спочатку','R'],['Звук','M']],
  touch:'Торкайся ігрового поля для кожного підйому. Утримувати палець не потрібно.',
  open:openFlight
@@ -894,35 +894,35 @@ function drone(x,y,z,t,style=0,tilt=0){
   const [hi,base,shade,low]=colors;
   c.save();c.translate(Math.round(x),Math.round(y));c.rotate(tilt);c.scale(z,z);
   glow(0,0,20,'#fff5d5bb');
-  for(let j=0;j<8;j++)rect(-17-j*3,Math.sin(t*15+j*.55)*1.2,3,1,'#d7d7ff'+(120-13*j).toString(16).padStart(2,'0'));
+  for(let j=0;j<8;j++)rect(-16-j*3,Math.sin(t*15+j*.55)*1.2,3,1,'#d7d7ff'+(120-13*j).toString(16).padStart(2,'0'));
   const spin=[5,3,1,4][Math.floor(t*24)%4];
-  rect(-13,-spin,1,spin*2+1,'#e7dfea');rect(-14,-spin,1,spin,'#938eb5');
-  stamp(-12,-10,1,[
-   '.kkkkk......................',
-   '..kffbkk....................',
-   '...kfbbs kk..................'.replace(' ',''),
-   '....kfbbsskk................',
-   '.....kfbbbsskk..............',
-   '......kfbblbsskk............',
-   '.......kfbbblbsskk..........',
-   '.....kkkkffffffffffkkk......',
-   '..kkkkssbbbbbbbbbbbbbbkkk...',
-   'kkkddbbbbbbffffffffffbbbbkk.',
-   'kkkddssssssssssssssssssssssk',
-   '..kkkkddssssssssssddddkkkkk.',
-   '.....kkkffffffbbbkkkkk......',
-   '.......kfbbblbbskk..........',
-   '......kfbbblbsskk...........',
-   '.....kfbbblsskk.............',
-   '....kfbbbsskk...............',
-   '...kfbbsskk.................',
-   '..kfbbskk...................',
-   '.kkkkkk.....................'
-  ],{k:'#110f28',f:hi,b:base,s:shade,d:low,l:'#465372'});
-  rect(-10,-11,3,2,'#161830');rect(-10,7,2,3,'#161830');
-  rect(-10,-11,2,1,'#81ffd5');rect(-10,9,2,1,'#ff5946');
-  rect(-2,-1,3,1,'#444762');rect(6,-1,3,1,'#526379');
-  if(Math.cos(t*8)>.2)glow(-9,9,4,'#ff524ba0');
+  rect(-10,-spin,1,spin*2+1,'#e7dfea');rect(-11,-spin,1,spin,'#938eb5');
+  // Twin tail booms, high aspect wings and blue/yellow tips.
+  stamp(-14,-11,1,[
+   '...........kkkk...............',
+   '...........kUUk...............',
+   '...........kYYk...............',
+   '..........kfffbk..............',
+   '.kk.......kfffbk..............',
+   '.kUk......kfffbk..............',
+   '.kYkkkkkkkkbbbskk.............',
+   '.kfbbbbbbbbssssk..............',
+   '.kbkkkkkkkkfffbkkkkkkkkk......',
+   '.kbk....kkkfffffffffffffkkk...',
+   '.kbk..kkfbbbbbbbbbbbbdddbbfkk.',
+   '.kbk.kkddbbbbbbbbbbbbbbbbbbssk',
+   '.kbk..kkdssssssssssssssssskkk.',
+   '.kbk....kkkbbbbkkkkkkkkkkk....',
+   '.kbkkkkkkkkfffbk..............',
+   '.kfbbbbbbbbssssk..............',
+   '.kYkkkkkkkkbbbskk.............',
+   '.kUk......kbbbs k..............'.replace(' ',''),
+   '.kk.......kbbbsk..............',
+   '...........kUUk...............',
+   '...........kYYk...............',
+   '...........kkkk...............'
+  ],{k:'#110f28',f:hi,b:base,s:shade,d:low,U:'#008aff',Y:'#ffe131'});
+  rect(2,-1,4,1,'#008aff');rect(2,0,4,1,'#ffe131');
   c.restore()
  }
  function gate(x,top,bottom,width,h,time,cut=0,hot=false){
@@ -1020,7 +1020,7 @@ function flightCover(){
 }
 
 function openFlight(host,session){
- host.innerHTML='<div id="air" tabindex="-1" aria-label="Я за мир"><canvas aria-label="Шахед між вежами WB і червоним пунктиром"></canvas><div class="airHud"><div id="airPts" aria-live="polite"></div><button id="airPause" class="square" aria-label="Пауза">Ⅱ</button></div><div id="airNote" role="status"></div><div id="airPanel"></div><div id="airHint">Тап або пробіл — угору</div></div>';
+ host.innerHTML='<div id="air" tabindex="-1" aria-label="Я за мир"><canvas aria-label="Дрон «Лютий» між вежами WB і червоним пунктиром"></canvas><div class="airHud"><div id="airPts" aria-live="polite"></div><button id="airPause" class="square" aria-label="Пауза">Ⅱ</button></div><div id="airNote" role="status"></div><div id="airPanel"></div><div id="airHint">Тап або пробіл — угору</div></div>';
  const root=$('air'),cv=root.querySelector('canvas'),c=cv.getContext('2d'),a=flightArt(c),panel=$('airPanel'),pauseBtn=$('airPause'),hint=$('airHint'),note=$('airNote');
  const scenery=document.createElement('canvas'),bg=flightArt(scenery.getContext('2d'));
  const off=[],on=(el,key,f)=>{el.addEventListener(key,f);off.push(()=>el.removeEventListener(key,f))};
@@ -1059,7 +1059,7 @@ function openFlight(host,session){
   note.hidden=true;hud();
   if(next==='fly'){root.focus({preventScroll:true});return}
   const home=next==='home',over=next==='over';
-  panel.innerHTML='<div class="airCard"><div class="airKicker">'+(home?'МОСКВА  •  АРКАДА':over?({rocket:'ВЛУЧАННЯ РАКЕТИ',tower:'ЗІТКНЕННЯ З WB',ground:'ПАДІННЯ'})[crash.kind]:'ПОЛІТ ПРИЗУПИНЕНО')+'</div><h2>'+(home?'Я за мир':over?'Знижено · '+points:'Пауза')+'</h2>'+
+  panel.innerHTML='<div class="airCard"><div class="airKicker">'+(home?'МОСКВА  •  ДРОН «ЛЮТИЙ»':over?({rocket:'ВЛУЧАННЯ РАКЕТИ',tower:'ЗІТКНЕННЯ З WB',ground:'ПАДІННЯ'})[crash.kind]:'ПОЛІТ ПРИЗУПИНЕНО')+'</div><h2>'+(home?'Я за мир':over?'Знижено · '+points:'Пауза')+'</h2>'+
    (home?'<p>Пролітай між червоним пунктиром і вежею WB. Бомба падає автоматично.</p><div class="flightRates"><span>3 вежі '+jewel(2)+' +1</span><span>5 веж '+jewel(3)+' +1</span></div><div class="hangar" aria-label="Колір дрона"></div>':
     '<div class="flightPay">'+jewel(2)+' +'+earned+' &nbsp; '+jewel(3)+' +'+bonus+'</div><p>Рекорд · '+best()+'</p>')+
    '<button class="play" id="airStart">'+ico('play')+(home?'Злетіти':over?'Ще раз':'Продовжити')+'</button>'+
@@ -1099,11 +1099,8 @@ function openFlight(host,session){
   if(mode==='fly'&&!pop.open)pause()
  }
  const speed=()=>Math.max(118,Math.min(w*.38,189));
- // Briefly slow the cleared gate so the impact stays visible on portrait screens.
- const center=g=>{
-  const age=g.drop==null?0:t-g.drop;
-  return x+(g.at-t+.58*Math.min(.63,age))*speed()
- };
+ // Fixed world positions, shared scrolling camera.
+ const center=g=>x+(g.at-t)*speed();
  const half=21;
  function addGate(){
   let last=items[items.length-1],level=last?last.level+1:0;
@@ -1112,7 +1109,7 @@ function openFlight(host,session){
   items.push({level,mid,top:mid-gap/2,bottom:mid+gap/2,at:last?last.at+1.68-Math.min(level,16)*.013:1.56})
  }
  function scoreGate(g){
-  g.drop=t;g.from=y;points++;
+  g.passed=true;points++;
   let old=best();session.record(points,2);
   let text='';
   if(points%3===0){put('dnipro.wallet.2',balance(2)+1);earned++;text='+1 монета'}
@@ -1126,22 +1123,29 @@ function openFlight(host,session){
   tone(104,.28,0,'sawtooth');tone(63,.44,.03,'square');tone(39,.5,.09)
  }
  function hit(kind,g){
-  crash={kind,g,age:0,delay:kind==='rocket'?.48:0,tilt:vy*.42};
+  crash={kind,g,age:0,delay:kind==='rocket'?.41:0,tilt:vy*.42,origin:y};
   mode='crash';pauseBtn.hidden=hint.hidden=note.hidden=true;
   if(crash.delay){tone(1160,.22,0,'sawtooth');tone(780,.27,.14,'sawtooth')}
   else boom();
   if(cloud)syncNow()
  }
  function step(dt){
+  if(mode==='fly'||mode==='crash'){
+   t+=dt;
+   for(const g of items)if(g.drop!=null&&!g.boom&&t-g.drop>=.28){boom();g.boom=true}
+  }
   if(mode==='crash'){
    let was=crash.age;
    crash.age+=dt;
+   if(was<crash.delay){
+    const u=Math.min(crash.age,crash.delay);
+    y=clamp(crash.origin+crash.tilt*u*.46+.22*u*u,11/h,.94)
+   }
    if(was<crash.delay&&crash.age>=crash.delay)boom();
-   if(crash.age>=crash.delay+.88)view('over');
+   if(crash.age>=crash.delay+.39)view('over');
    return
   }
   if(mode!=='fly')return;
-  t+=dt;
   if(t>noticeUntil)note.hidden=true;
   if(t>2.4)hint.hidden=true;
   vy=Math.min(1.12,vy+2.5*dt);
@@ -1151,49 +1155,47 @@ function openFlight(host,session){
   while(center(items[items.length-1])<w+half)addGate();
   for(const g of items){
    const d=center(g)-x;
-   if(g.drop!=null){
-    if(!g.boom&&t-g.drop>=.36){boom();g.boom=true}
-    continue
-   }
+   if(g.passed)continue;
    if(d>half+12)break;
    if(d< -half-11){scoreGate(g);continue}
    if(y*h-7<=g.top*h){hit('rocket',g);return}
    if(y*h+7>=g.bottom*h){hit('tower',g);return}
+   if(d<=0&&g.drop==null){g.drop=t;g.from=y}
   }
   while(center(items[0])< -100)items.shift()
  }
  function scene(){
   let extra=crash?crash.age:0;
   for(let g of items){
-   let px=center(g),roof=g.bottom*h,age=g.drop==null?-1:t+extra-g.drop;
+   let px=center(g),roof=g.bottom*h,age=g.drop==null?-1:t-g.drop;
    if(px>w+half+2)continue;
-   let cut=clamp((age-.36)/.46,0,1);
-   a.gate(px,g.top*h,roof,half*2,h,t+extra,cut,crash?.g===g&&crash.kind==='rocket');
-   if(age>=0&&age<.36){
-    const f=age/.36;
-    a.bomb(x-7+(px-x+7)*f,g.from*h+5+(roof-5-g.from*h)*f*f,1,.68-.44*f)
+   let cut=clamp((age-.28)/.33,0,1);
+   a.gate(px,g.top*h,roof,half*2,h,t,cut,crash?.g===g&&crash.kind==='rocket');
+   if(age>=0&&age<.28){
+    const f=age/.28;
+    a.bomb(px,g.from*h+5+(roof-5-g.from*h)*f*f,1,0)
    }
-   if(age>=.36){
-    a.blast(px,roof,age-.36,.96);
-    a.blast(px+6,roof+(h-roof)*.35,age-.5,.74);
-    a.blast(px-4,roof+(h-roof)*.72,age-.64,.85)
+   if(age>=.28){
+    a.blast(px,roof,age-.28,.96);
+    a.blast(px+6,roof+(h-roof)*.35,age-.38,.74);
+    a.blast(px-4,roof+(h-roof)*.72,age-.48,.85)
    }
   }
-  const py=y*h;
+  const py=y*h,dxFly=crash?.delay?Math.min(extra/crash.delay,1)*38:0;
   if(!crash||extra<crash.delay){
-   a.drone(x,py,1,t+extra,style,vy*.42);
+   a.drone(x+dxFly,py,1,t,style,crash?crash.tilt*.46+extra*.2:vy*.42);
    if(crash){
     const left=1-extra/crash.delay,dx=Math.min(w-x+10,275),dy=-Math.min(py+10,125);
-    a.missile(x+dx*left,py+dy*left,Math.atan2(-dy,-dx),extra)
+    a.missile(x+dxFly+dx*left,py+dy*left,Math.atan2(-dy,-dx),extra)
    }
   }else{
-   a.blast(x,py,extra-crash.delay,1.35)
+   a.blast(x+dxFly-(extra-crash.delay)*speed(),py,extra-crash.delay,1.35)
   }
  }
  function animate(now){
   if(ended)return;
   let dt=prev?clamp((now-prev)/1000,0,.08):0;prev=now;
-  if(mode==='fly'||mode==='home'){skyTime+=dt;skyAge+=dt}
+  if(mode==='fly'||mode==='home'||mode==='crash'){skyTime+=dt;skyAge+=dt}
   if(skyAge>.066){bg.sky(w,h,skyTime);skyAge=0}
   while(dt>0&&(mode==='fly'||mode==='crash')){let u=Math.min(dt,.008);step(u);dt-=u}
   c.drawImage(scenery,0,0);
