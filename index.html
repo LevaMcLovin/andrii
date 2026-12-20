@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#100f1f">
-<title>GameON — Колекція ігор</title>
+<title>LevaMcLovin — Колекція ігор</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath fill='%23ffcf41' d='M2 0h1v1H2zm7 0h1v1H9zM3 1h1v1H3zm5 0h1v1H8zM2 2h8v1h1v1h1v4h-1V6h-1v2H2V6H1v2H0V4h1V3h1z'/%3E%3Cpath d='M3 4h2v2H3zm4 0h2v2H7z'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}html{color-scheme:dark;--gold:#ffda4a;--lav:#b092ff;--line:#37344b;--dim:#b2afc9}
@@ -196,12 +196,12 @@ svg[shape-rendering]{stroke:none}.soon svg{width:46px;height:46px;color:#bcafff;
 @media(max-width:540px){#pop.shopping{padding:12px}.shopping .row{top:-12px}.shopping h3{font-size:21px}.wardrobe{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.outfit{padding:6px}.look{height:83px}.outfit b{font-size:13px}.funds{gap:6px}.funds div{padding:5px}.roleTitle{margin:12px 0 8px}.outfit button{font-size:12px}}
 
 .look,.look.basic{width:100%;display:grid;place-items:center}.look img,.look.basic img{position:static;transform:none;height:100%;width:auto;max-width:100%;image-rendering:pixelated;object-fit:contain}#account{color:#dacbff}#account.online{color:#92efc1}.stay{margin:12px auto 0;padding:10px;color:#decfff}#syncState{font-size:14px;color:#c2baff}@media(max-width:1170px){.tools span{display:none}}@media(max-width:360px){.tools{gap:6px}#word{width:93px}}
-</style>
+#brandName{font-weight:800;font-size:clamp(18px,2.6vw,29px);color:#ffdb49;white-space:nowrap;letter-spacing:-.04em}</style>
 </head>
 <body>
 <canvas class="pixel" id="decor" aria-hidden="true"></canvas>
 <noscript><div style="padding:20px">Для гри потрібен JavaScript. Збережи файл і відкрий його в браузері, який підтримує локальні HTML-файли.</div></noscript><header><div class="wrap bar">
-<a class="brand" aria-label="GameON — усі ігри" href="#all"><svg viewBox="0 0 22 18" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h2v2H4zm12 0h2v2h-2zM6 2h2v2H6zm8 0h2v2h-2zM4 4h14v2h2v2h2v7h-2v-4h-2v4H4v-4H2v4H0V8h2V6h2zM4 15h3v2H3v-2zm11 0h4v2h-4z"/><path fill="#171329" d="M5 8h3v3H5zm9 0h3v3h-3zM9 13h4v2H9z"/></svg><canvas class="pixel" id="word" aria-hidden="true"></canvas></a>
+<a class="brand" aria-label="LevaMcLovin — усі ігри" href="#all"><svg viewBox="0 0 22 18" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h2v2H4zm12 0h2v2h-2zM6 2h2v2H6zm8 0h2v2h-2zM4 4h14v2h2v2h2v7h-2v-4h-2v4H4v-4H2v4H0V8h2V6h2zM4 15h3v2H3v-2zm11 0h4v2h-4z"/><path fill="#171329" d="M5 8h3v3H5zm9 0h3v3h-3zM9 13h4v2H9z"/></svg><span id="brandName" aria-hidden="true">LevaMcLovin</span></a>
 <nav class="tabs" aria-label="Колекція"><button id="all" class="active" data-icon="grid">Усі ігри</button><button id="fav" data-icon="heart">Обране</button></nav>
 <div class="tools"><button id="account" aria-label="Увійти через GitHub"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/></svg><span>Увійти</span></button><button id="shop" title="Магазин скінів" aria-label="Магазин скінів"></button><button id="records" data-icon="cup" aria-label="Рекорди"><span>Рекорди</span></button><button class="square" id="sound"></button></div>
 </div></header>
@@ -268,7 +268,7 @@ function pixelText(cv,lines,brand=false){
  }
  })
 }
-pixelText($('word'),['GAMEON'],true);
+
 const memory={};
 const projectURL='https://oiejipbhiezcuxvkncpm.supabase.co',publishable='sb_publishable_GwkqgjE4psb2z6DSywfvvA_1VXdzBhQ';
 const account=$('account');
@@ -346,7 +346,7 @@ async function syncNow(){
 let device=typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'';
 try{device=localStorage.getItem('go.device')||device;if(device)localStorage.setItem('go.device',device)}catch{}
 function profile(){
- show('Акаунт GameON','<p id="userLine"></p><p id="syncState" role="status"></p><button class="play" id="goLogin"></button><button class="stay" id="stayLocal"></button>');
+ show('Акаунт LevaMcLovin','<p id="userLine"></p><p id="syncState" role="status"></p><button class="play" id="goLogin"></button><button class="stay" id="stayLocal"></button>');
  $('userLine').textContent=cloud?'GitHub · '+loginName:'Грай без входу або синхронізуй рекорди, валюту й скіни через GitHub. Вищий рекорд з цього пристрою додасться до профілю. Гостьові покупки й валюта залишаться окремо.';
  $('syncState').textContent=notice;
  $('goLogin').textContent=cloud?'Синхронізувати':'Увійти через GitHub';
@@ -2004,7 +2004,7 @@ function heroEditor(t){
  remove(){ended=true;stopSpeech();cancelAnimationFrame(raf);ro?.disconnect();off.forEach(f=>f());if(audioCtx)audioCtx.close().catch(()=>{});host.replaceChildren()}
  }
 }
-function launch(g,from){if(booting){show("Акаунт GameON","<p>Перевіряємо вхід. Спробуй ще раз за мить.</p>");return}
+function launch(g,from){if(booting){show("Акаунт LevaMcLovin","<p>Перевіряємо вхід. Спробуй ще раз за мить.</p>");return}
  if(frame)return;
  anchor=from;current=g;const player=$('player');player.hidden=false;$('now').textContent=g.title;
  document.body.classList.add('playing');document.documentElement.classList.add('playing');
