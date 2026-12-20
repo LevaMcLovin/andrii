@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src https://oiejipbhiezcuxvkncpm.supabase.co; script-src https://cdn.jsdelivr.net/npm/ 'self' 'sha256-OPBGkSTXVHoflP7GVB7F2lT3vSzyOAVn6JdRYQTFiO8=' 'sha256-NSjmbTGWzq0e0Rik+VLw8C6IiWe14C7prOiW6rRmKp4='">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#100f1f">
 <title>LevaMcLovin — Колекція ігор</title>
@@ -317,6 +317,30 @@ main>.row{margin-bottom:18px}
 #air .hangar button{justify-items:center}
 #air .airHome{color:#e6dcff}
 @media(max-width:375px){#airPts{font-size:15px;padding:8px}.airCard p{font-size:14px}}
+#pop:has(.lmProfile){max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#716391 #211e35}
+.lmProfile{display:grid;gap:14px;margin-top:18px}
+.lmProfile p,.lmProfile small{margin:0;color:#d1cae7;font-size:14px;line-height:1.46}
+.lmProfile .modes{display:flex;background:#141229;border-radius:12px;gap:3px;padding:4px}
+.lmProfile .modes button{flex:1;min-height:41px;color:#cfc7e9;font-weight:700;border-radius:9px;justify-content:center}
+.lmProfile .modes button[aria-pressed=true]{background:#453965;color:#fff;box-shadow:0 2px 4px #0002}
+.lmProfile label{display:grid;gap:6px;font-size:15px;font-weight:700}
+.lmField{position:relative}
+.lmProfile input{width:100%;min-width:0;border:1px solid #635786;padding:12px 13px;color:white;background:#151229;border-radius:11px;font:400 16px system-ui}
+.lmProfile input:focus{outline:2px solid #fdd658;outline-offset:1px}
+.lmProfile input::placeholder{color:#a59abf}
+.lmProfile .lmField input{padding-right:48px}
+.lmProfile #seePwd{position:absolute;inset:1px 1px 1px auto;border-radius:10px;width:44px;justify-content:center;color:#e5daff}
+.lmProfile #seePwd[aria-pressed=true]{color:#ffda4a}
+.lmProfile .play{margin:2px 0 5px;height:48px;font-size:17px;justify-content:center;padding:0 10px}
+.lmProfile button:disabled{opacity:.62;cursor:wait}
+.lmProfile .sub{margin:0 auto;color:#d5caf4;display:block;text-align:center;font-weight:600;min-height:32px}
+.lmProfile #formNote:empty{display:none}
+.lmProfile #formNote{color:#ffdf79;font-weight:600}
+.lmProfile #formNote.bad{color:#ffadae}
+.lmProfile #userLine{color:#ffe277;font-size:23px;font-weight:800;overflow-wrap:anywhere}
+.lmProfile .import{border-top:1px solid #514668;padding-top:12px;color:#beb3da;font-size:14px}
+@media(max-width:480px){.lmProfile{gap:11px;margin-top:12px}.lmProfile small,.lmProfile p{font-size:13px}.lmProfile .modes button{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -324,7 +348,7 @@ main>.row{margin-bottom:18px}
 <noscript><div style="padding:20px">Для гри потрібен JavaScript. Збережи файл і відкрий його в браузері, який підтримує локальні HTML-файли.</div></noscript><header><div class="wrap bar">
 <a class="brand" aria-label="LevaMcLovin — усі ігри" href="#all"><svg viewBox="0 0 22 18" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h2v2H4zm12 0h2v2h-2zM6 2h2v2H6zm8 0h2v2h-2zM4 4h14v2h2v2h2v7h-2v-4h-2v4H4v-4H2v4H0V8h2V6h2zM4 15h3v2H3v-2zm11 0h4v2h-4z"/><path fill="#171329" d="M5 8h3v3H5zm9 0h3v3h-3zM9 13h4v2H9z"/></svg><span id="brandName" aria-hidden="true">LevaMcLovin</span></a>
 <nav class="tabs" aria-label="Колекція"><button id="all" class="active" data-icon="grid">Усі ігри</button><button id="fav" data-icon="heart">Обране</button></nav>
-<div class="tools"><button id="account" aria-label="Увійти через GitHub"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/></svg><span>Увійти</span></button><button id="shop" title="Магазин скінів" aria-label="Магазин скінів"></button><button id="records" data-icon="cup" aria-label="Рекорди"><span>Рекорди</span></button><button class="square" id="sound"></button></div>
+<div class="tools"><button id="account" aria-label="Увійти в акаунт"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/></svg><span>Увійти</span></button><button id="shop" title="Магазин скінів" aria-label="Магазин скінів"></button><button id="records" data-icon="cup" aria-label="Рекорди"><span>Рекорди</span></button><button class="square" id="sound"></button></div>
 </div></header>
 <main class="wrap">
 <div class="row"><h1><span id="heading">Моя колекція</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 7h4v6h4v3h5v4h-5v3h-4v6H9v-6H5v-3H0v-4h5v-3h4zm15-6h3v4h4v3h-4v4h-3V8h-4V5h4z"/><path fill="#ac8eff" d="M24 22h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg></h1>
@@ -453,7 +477,7 @@ function guestScores(){
  const records={};for(const n of [1,2,3])records[n]=points(games[0],n);return {records,flight:points(games[1],2)}
 }
 function reflect(){
- account.title=cloud?'Профіль · '+loginName:'Увійти через GitHub';
+ account.title=cloud?'Профіль · '+loginName:'Увійти в акаунт';
  account.setAttribute('aria-label',account.title);
  account.querySelector('span').textContent=cloud?'Профіль':'Увійти';
  account.classList.toggle('online',!!cloud);
@@ -486,47 +510,157 @@ async function syncNow(){
 }
 let device=typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():'';
 try{device=localStorage.getItem('go.device')||device;if(device)localStorage.setItem('go.device',device)}catch{}
+// Supabase Auth requires an address. These private identifiers have no mailbox.
+const playerDomain='@players.levamclovin.github.io';
+const alphabet='abcdefghijklmnopqrstuvwxyz0123456789_-абвгґдеєжзиіїйклмнопрстуфхцчшщьюя';
+function nickKey(nick){
+ const chars=Array.from(nick.trim().normalize('NFC').toLowerCase());
+ if(chars.length<3||chars.length>24||chars.some(ch=>!alphabet.includes(ch))||chars.every(ch=>'_-'.includes(ch)))return '';
+ return 'lm'+chars.map(ch=>String(alphabet.indexOf(ch)).padStart(2,'0')).join('')+playerDomain
+}
+function playerName(u){
+ let name=u.user_metadata?.nickname;
+ if(typeof name==='string'&&nickKey(name)===u.email)return name.trim();
+ if(!u.email?.endsWith(playerDomain))return '';
+ return (u.email.split('@')[0].slice(2).match(/\d\d/g)||[]).map(i=>alphabet[+i]||'').join('')||'Гравець'
+}
+let oldProfile=false,authPending=false,createAuth;
+const guestButton='<button type="button" class="sub" id="stayLocal">Грати як гість</button>';
+function textStatus(msg,error=false){
+ const node=$('formNote');if(node){node.textContent=msg;node.classList.toggle('bad',error)}
+}
+function explainAuth(e,reg){
+ if(e?.status===429)return 'Забагато спроб. Зачекай кілька хвилин.';
+ if(e?.status===0||e?.status>=500||e?.name==='TypeError')return 'Сервер недоступний. Перевір інтернет і спробуй ще раз.';
+ if(['user_already_exists','email_exists'].includes(e?.code))return 'Цей нікнейм уже зайнятий. Спробуй інший або увійди.';
+ if(e?.code==='weak_password')return 'Обери надійніший пароль.';
+ return reg?'Не вдалося створити акаунт. Перевір дані й спробуй ще раз.':'Неправильний нікнейм або пароль.'
+}
 function profile(){
- show('Акаунт LevaMcLovin','<p id="userLine"></p><p id="syncState" role="status"></p><button class="play" id="goLogin"></button><button class="stay" id="stayLocal"></button>');
- $('userLine').textContent=cloud?'GitHub · '+loginName:'Грай без входу або синхронізуй рекорди, валюту й скіни через GitHub. Вищий рекорд з цього пристрою додасться до профілю. Гостьові покупки й валюта залишаться окремо.';
- $('syncState').textContent=notice;
- $('goLogin').textContent=cloud?'Синхронізувати':'Увійти через GitHub';
- $('stayLocal').textContent=cloud?'Вийти з акаунта':'Грати як гість';
- $('goLogin').onclick=async()=>{
-  if(cloud)return syncNow();
-  if(booting)return;
-  if(!client)return location.reload();
-  const {error}=await client.auth.signInWithOAuth({provider:'github',options:{redirectTo:location.origin+location.pathname}});
-  if(error)$('syncState').textContent='Помилка входу. Спробуй ще раз.'
- };
+ if(booting||authPending)return;
+ if(!client){show('Акаунт LevaMcLovin','<div class="lmProfile"><p>Не вдалося підключитися до сервера. Перевір інтернет.</p><button class="play" id="retryAuth">Оновити сторінку</button>'+guestButton+'</div>');
+ $('retryAuth').onclick=()=>location.reload();$('stayLocal').onclick=()=>pop.close();return}
+ if(!cloud)return authForm();
+ show('Мій профіль','<div class="lmProfile"><p id="userLine"></p><p id="syncState" role="status"></p>'+
+ (oldProfile?'<p>Створи окремий вхід для гри, щоб зберегти цей прогрес на телефоні й ПК.</p><button class="play" id="migrate">Перенести прогрес</button>':'')+
+ '<button class="'+(oldProfile?'sub':'play')+'" id="goLogin">Синхронізувати</button><p id="formNote" role="status"></p><button class="sub" id="stayLocal">Вийти з акаунта</button></div>');
+ $('userLine').textContent=loginName;$('syncState').textContent=notice;
+ if(oldProfile)$('migrate').onclick=()=>authForm('move');
+ $('goLogin').onclick=()=>syncNow();
  $('stayLocal').onclick=async()=>{
-  if(!cloud)return pop.close();
-  if(busy||booting)return;
-  if(!await syncNow()&&!confirm('Є незбережені зміни. Вийти й залишити їх на цьому пристрої?'))return;
-  const {error}=await client.auth.signOut({scope:'local'});if(!error)location.replace(location.pathname)
+  if(authPending||busy)return textStatus('Зачекай до завершення синхронізації.');
+  authPending=true;
+  try{
+   if(!await syncNow()&&!confirm('Є незбережені зміни. Вийти й залишити їх на цьому пристрої?'))return;
+   const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;
+   location.replace(location.pathname)
+  }catch{textStatus('Не вдалося вийти. Перевір підключення.',true)}
+  finally{authPending=false}
+ }
+}
+function authForm(mode='login',initial=''){
+ const move=mode==='move',reg=move||mode==='register',recover=mode==='legacy';
+ const title=move?'Перенесення прогресу':recover?'Старий профіль':'Акаунт гравця';
+ const field='<label for="nickname">Нікнейм<input id="nickname" name="username" autocomplete="username" spellcheck="false" autocapitalize="none" maxlength="24" required placeholder="Твій нікнейм"></label>';
+ const pwd='<label for="passLM">Пароль</label><div class="lmField"><input type="password" id="passLM" name="password" required autocomplete="'+(reg?'new-password':'current-password')+'" placeholder="'+(reg?'Від 12 символів':'Твій пароль')+'"><button type="button" id="seePwd" aria-pressed="false" aria-label="Показати пароль"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>';
+ show(title,'<form class="lmProfile" id="authLM" method="post">'+
+ (move?'<p>Вибери нікнейм і новий пароль. Скопіюємо рекорди, валюту, скіни та завдання в новий акаунт.</p>':recover?
+ '<p>Вкажи пошту, прив’язану до попереднього ігрового профілю. Відкрий посилання з листа в цьому ж браузері.</p>':
+ '<div class="modes"><button type="button" id="signTab" aria-pressed="'+!reg+'">Вхід</button><button type="button" id="createTab" aria-pressed="'+reg+'">Реєстрація</button></div><p>Спільні рекорди, валюта й скіни на телефоні та ПК. Гостьові покупки та валюта залишаються на пристрої.</p>')+
+ (recover?'<label>Пошта старого профілю<input id="legacyEmail" type="email" autocomplete="email" required></label>':
+ field+(reg?'<small>3–24 символи. Українські або латинські літери, цифри, дефіс та підкреслення.</small>':'')+'<div style="display:grid;gap:6px">'+pwd+'</div>'+
+ (reg?'<label>Повтори пароль<input id="repeatLM" type="password" autocomplete="new-password" required placeholder="Ще раз"></label><small>Використай унікальний пароль для гри. Збережи його в менеджері паролів. Без пошти відновити пароль не вийде.</small>':''))+
+ '<p role="status" id="formNote"></p><button type="submit" class="play" id="submitLM">'+(move?'Створити й перенести':recover?'Надіслати посилання':reg?'Створити акаунт':'Увійти')+'</button>'+
+ (move||recover?'<button type="button" class="sub" id="stayLocal">Назад</button>':guestButton+(reg?'':'<button type="button" class="sub import" id="oldLM">Перенести старий профіль</button>'))+'</form>');
+ pop.scrollTop=0;
+ const form=$('authLM'),nick=$('nickname'),pass=$('passLM');
+ if(nick)nick.value=initial;
+ if(!move&&!recover){
+  $('signTab').onclick=()=>authForm('login',nick.value);
+  $('createTab').onclick=()=>authForm('register',nick.value);
+  if(!reg)$('oldLM').onclick=()=>authForm('legacy')
+ }
+ if(pass)$('seePwd').onclick=()=>{
+  pass.type=pass.type==='password'?'text':'password';
+  $('seePwd').setAttribute('aria-pressed',String(pass.type==='text'));
+  $('seePwd').setAttribute('aria-label',pass.type==='text'?'Приховати пароль':'Показати пароль')
+ };
+ $('stayLocal').onclick=()=>move||recover?profile():pop.close();
+ if(notice&&!move)textStatus(notice);
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  if(authPending)return;
+  const nickname=nick?.value.trim().normalize('NFC')||'',email=nickKey(nickname);
+  if(!recover&&!email)return textStatus('Введи від 3 до 24 символів. Дозволені літери української та латинської абеток, цифри, дефіс і підкреслення.',true);
+  if(reg){
+   if(Array.from(pass.value).length<12||!pass.value.trim()||new TextEncoder().encode(pass.value).length>72)return textStatus('Пароль має містити від 12 символів до 72 байтів. Українська літера займає 2 байти.',true);
+   if(pass.value!==$('repeatLM').value)return textStatus('Паролі не збігаються.',true);
+   if(pass.value.toLowerCase()===nickname.toLowerCase())return textStatus('Пароль має відрізнятися від нікнейму.',true)
+  }
+  authPending=true;form.querySelectorAll('button').forEach(b=>b.disabled=true);
+  textStatus('Підключення…');
+  try{
+   if(recover){
+    const address=$('legacyEmail').value.trim();
+    if(address.endsWith(playerDomain))return textStatus('Потрібна пошта старого профілю.',true);
+    const {error}=await client.auth.signInWithOtp({email:address,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});
+    if(error&&(!error.status||error.status>=429))return textStatus(explainAuth(error,false),true);
+    textStatus('Якщо профіль існує, перевір пошту й папку «Спам». Відкрий лист на цьому пристрої.');return
+   }
+   if(move&&(!oldProfile||!cloud||busy||!await syncNow()))return textStatus('Дочекайся синхронізації старого профілю й повтори.',true);
+   const api=move?createAuth({persistSession:false,autoRefreshToken:false,storageKey:'lm-transfer'}):client;
+   const {data,error}=reg?await api.auth.signUp({email,password:pass.value,options:{data:{nickname}}}):await api.auth.signInWithPassword({email,password:pass.value});
+   if(error)throw error;
+   if(!data.session)return textStatus('Сервер не підтвердив реєстрацію. Спробуй увійти пізніше.',true);
+   if(move){
+    const id=data.user.id;
+    const res=await api.from('gameon_saves').insert({progress:cloud});
+    if(res.error){
+     textStatus('Акаунт створено, але копіювання не завершено. Старе збереження залишилося у профілі.',true);return
+    }
+    try{localStorage.setItem('go.save.'+id,JSON.stringify(cloud))}catch{}
+    const changed=await client.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+    if(changed.error)return textStatus('Прогрес перенесено. Вийди зі старого профілю й увійди з новими даними.',true)
+   }
+   form.reset();location.replace(location.pathname)
+  }catch(err){if(form.isConnected)textStatus(explainAuth(err,reg),true)}
+  finally{authPending=false;form.querySelectorAll('button').forEach(b=>b.disabled=false)}
  }
 }
 account.onclick=profile;
 async function initAccount(){
- if(!projectURL.startsWith('https://')||location.protocol!=='https:'||!device){account.hidden=true;return}
- booting=true;
+ if(location.protocol!=='https:'||!device){account.hidden=true;return}
+ booting=true;account.disabled=true;
  try{
-  const fresh=new URL(location.href).searchParams.has('code');
-  const {createClient}=await Promise.race([import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/+esm'),new Promise((_,reject)=>setTimeout(reject,6500))]);
-  client=createClient(projectURL,publishable,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
+  const {createClient}=await Promise.race([import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/+esm'),new Promise((_,reject)=>setTimeout(reject,12000))]);
+  createAuth=opts=>createClient(projectURL,publishable,{auth:{flowType:'pkce',detectSessionInUrl:false,persistSession:true,...opts}});
+  const key='sb-'+new URL(projectURL).hostname.split('.')[0]+'-auth-token';
+  try{
+   const prior=JSON.parse(localStorage.getItem(key));
+   if(prior?.provider_token||prior?.provider_refresh_token){
+    delete prior.provider_token;delete prior.provider_refresh_token;localStorage.setItem(key,JSON.stringify(prior))
+   }
+  }catch{}
+  client=createAuth();
+  const code=new URL(location.href).searchParams.get('code');
+  if(code){
+   history.replaceState(null,'',location.pathname);
+   const {error}=await client.auth.exchangeCodeForSession(code);
+   if(error)notice='Посилання недійсне або застаріло. Спробуй ще раз у тому ж браузері.'
+  }
   const {data,error}=await client.auth.getSession();if(error)throw error;
   const u=data.session?.user;
-  client.auth.onAuthStateChange((event,session)=>{if(!booting&&event!=='INITIAL_SESSION'&&(session?.user?.id||'')!==userId)location.replace(location.pathname)});
-  if(!u){if(fresh)notice='Вхід не завершено. Спробуй ще раз.';return}
-  userId=u.id;loginName=u.user_metadata?.user_name||'Гравець';
+  client.auth.onAuthStateChange((event,session)=>{if(!booting&&!authPending&&event!=='INITIAL_SESSION'&&(session?.user?.id||'')!==userId)location.replace(location.pathname)});
+  if(!u)return;
+  userId=u.id;oldProfile=!u.email?.endsWith(playerDomain);loginName=playerName(u)||'Старий профіль';
   let prev;try{prev=JSON.parse(localStorage.getItem('go.save.'+userId))}catch{}
-  cloud=mergeSave(prev||{},fresh||!prev?guestScores():{});
-  history.replaceState(null,'',location.pathname);await syncNow();
+  cloud=mergeSave(prev||{},prev?{}:guestScores());
+  await syncNow();
   setInterval(()=>{if(!document.hidden)syncNow()},25000);
   for(const e of ['online','focus'])window.addEventListener(e,()=>syncNow());
   window.addEventListener('storage',e=>{if(e.key==='go.save.'+userId&&e.newValue)try{cloud=mergeSave(cloud,JSON.parse(e.newValue));reflect()}catch{}})
  }catch{notice='Вхід недоступний. Перевір підключення до інтернету.'}
- finally{booting=false;reflect()}
+ finally{booting=false;account.disabled=false;reflect()}
 }
 
 function get(key,d=''){if(cloud&&syncedKey(key))return readProgress(key,d);if(key.startsWith('dnipro.equipped.')&&cloud)key=userId+'.'+key;try{return memory[key]??localStorage.getItem(key)??d}catch{return memory[key]??d}}
@@ -662,7 +796,7 @@ $('details').addEventListener('click',e=>{
  const item=catalog[Number(btn.dataset.wear)],scroll=pop.scrollTop;
  if(wear(item)){dashboard();$('details').innerHTML=showcase();pop.scrollTop=scroll;$('close').focus({preventScroll:true})}
 });
-pop.onclose=()=>{pop.classList.remove('shopping');frame?.shopReturn()};
+pop.onclose=()=>{if($('authLM'))$('details').replaceChildren();pop.classList.remove('shopping');frame?.shopReturn()};
 
 let loud=Math.min(100,Math.max(1,Number(get('gameon.volume',70))||70));
 const slider=$('loud');
