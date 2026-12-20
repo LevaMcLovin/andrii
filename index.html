@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src https://oiejipbhiezcuxvkncpm.supabase.co; script-src https://cdn.jsdelivr.net/npm/ 'self' 'sha256-YJFLAL8i/H/CkhxvCxYHVxjjVycd+5TvSppAAQwzRIM=' 'sha256-NSjmbTGWzq0e0Rik+VLw8C6IiWe14C7prOiW6rRmKp4='">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src https://oiejipbhiezcuxvkncpm.supabase.co; script-src https://cdn.jsdelivr.net/npm/ 'self' 'sha256-lnzvah6KJzRVf4m0LItis1umKKCxonKYEYYp2rVwQfA=' 'sha256-NSjmbTGWzq0e0Rik+VLw8C6IiWe14C7prOiW6rRmKp4='">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#100f1f">
 <title>LevaMcLovin — Колекція ігор</title>
@@ -341,7 +341,7 @@ main>.row{margin-bottom:18px}
 .lmProfile .import{border-top:1px solid #514668;padding-top:12px;color:#beb3da;font-size:14px}
 @media(max-width:480px){.lmProfile{gap:11px;margin-top:12px}.lmProfile small,.lmProfile p{font-size:13px}.lmProfile .modes button{font-size:14px}}
 
-.card.flight h2{display:flex;align-items:center}.card.flight h2 canvas{height:auto;width:100%;max-width:395px}.airCard h2{font-size:clamp(24px,7vw,39px)}#airNote{max-width:94%;width:max-content;white-space:normal}.flightRates span{white-space:nowrap}.flightRates{gap:8px;font-size:13px}</style>
+.card.flight h2{display:flex;align-items:center}.card.flight h2 canvas{height:auto;width:100%;max-width:395px}.airCard h2{font-size:clamp(24px,7vw,39px)}#airNote{max-width:94%;width:max-content;white-space:normal}.flightRates span{white-space:nowrap}.flightRates{gap:8px;font-size:13px}#airNote:not([hidden]),.airGain{display:flex;align-items:center;justify-content:center}#airNote{gap:5px 12px;flex-wrap:wrap}.airGain{gap:4px;font-size:18px}.airGain svg{width:24px;height:24px;flex:none}.airUnit{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}</style>
 </head>
 <body>
 <canvas class="pixel" id="decor" aria-hidden="true"></canvas>
@@ -1185,8 +1185,10 @@ function openFlight(host,session){
   $('airPts').innerHTML='Знижено <b>'+points+'</b><span>Рекорд '+best()+'</span>';
   wallet(2)
  }
- function notify(text){
-  note.textContent=text;noticeUntil=t+1.25;note.hidden=false
+ function notify(gains,label){
+  note.innerHTML=gains.map((qty,i)=>qty?'<span class="airGain">'+jewel(i+1)+'<b>+'+qty+'</b><span class="airUnit"> '+rewards[i][0]+'</span></span>':'').join('');
+  if(label){const caption=document.createElement('span');caption.textContent=label;note.append(caption)}
+  noticeUntil=t+1.25;note.hidden=false
  }
  function view(next){
   mode=next;panel.hidden=next==='fly';pauseBtn.hidden=next!=='fly';hint.hidden=next!=='fly'||t>4;
@@ -1245,13 +1247,13 @@ function openFlight(host,session){
  function scoreGate(g){
   g.passed=true;points++;
   let old=best();session.record(points,2);
-  let text='';
-  if(points%2===0){put('dnipro.wallet.1',balance(1)+1);bars++;text='+1 батончик'}
-  if(points%10===0){put('dnipro.wallet.2',balance(2)+1);earned++;text+=' · +1 монета'}
-  if(points%25===0){put('dnipro.wallet.3',balance(3)+1);bonus++;text+=(text?' · ':'')+'+1 діамант'}
-  if(dailyScore(1,points)){earned+=5;text='Завдання дня · +5 монет'}
-  if((points===10||points===25)&&old<points)text+=' · Відкрито колір «'+(points===10?'М’ята':'Малина')+'»';
-  if(text)notify(text);
+  const gains=[0,0,0];let label='';
+  if(points%2===0){put('dnipro.wallet.1',balance(1)+1);bars++;gains[0]++}
+  if(points%10===0){put('dnipro.wallet.2',balance(2)+1);earned++;gains[1]++}
+  if(points%25===0){put('dnipro.wallet.3',balance(3)+1);bonus++;gains[2]++}
+  if(dailyScore(1,points)){earned+=5;gains[1]+=5;label='Завдання дня'}
+  if((points===10||points===25)&&old<points)label='Відкрито колір «'+(points===10?'М’ята':'Малина')+'»';
+  if(gains.some(Boolean))notify(gains,label);
   tone(720);tone(1020,.14,.07);hud()
  }
  function boom(){
