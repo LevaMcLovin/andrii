@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src https://oiejipbhiezcuxvkncpm.supabase.co; script-src https://cdn.jsdelivr.net/npm/ 'self' 'sha256-ApfTl9UiaAS9Mwq5EIKHOM0nV16nwhzareid7r0pMns=' 'sha256-NSjmbTGWzq0e0Rik+VLw8C6IiWe14C7prOiW6rRmKp4='">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src https://oiejipbhiezcuxvkncpm.supabase.co; script-src https://cdn.jsdelivr.net/npm/ 'self' 'sha256-kndT4oVsxyKCmBGGx54PtliSsRuEvTXIo6dyAJsJYCg=' 'sha256-NSjmbTGWzq0e0Rik+VLw8C6IiWe14C7prOiW6rRmKp4='">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#100f1f">
 <title>LevaMcLovin — Колекція ігор</title>
@@ -359,7 +359,7 @@ main>.row{margin-bottom:18px}
 <button id="pocket" title="Відкрити магазин"></button></div>
 <section id="list" aria-label="Ігри"></section>
 </main>
-<section class="wrap" id="toolsPage" hidden aria-label="Інструменти"><h1>Інструменти</h1><div id="toolTiles"><button id="openUpgrade" class="active">◈ Upgrader</button><button disabled>＋ Незабаром</button></div><div id="upgrader">
+<section class="wrap" id="toolsPage" hidden aria-label="Інструменти"><h1>Інструменти</h1><div id="toolTiles"><button id="openUpgrade" class="active">◈ Upgrader</button><button id="openRoulette">◉ Рулетка</button></div><div id="upgrader">
 <style>
 #toolsPage{padding-top:clamp(23px,4vh,48px)}#toolTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}#toolTiles button{border:1px solid #48425d;padding:14px;border-radius:12px;background:#1c192e;text-align:left;justify-content:flex-start}#toolTiles button.active{border-color:#b092ff;background:#30254b}#toolTiles button:disabled{opacity:.45;cursor:not-allowed}#toolsNav.active{color:#ffda4a}#upgrader svg{stroke:none;stroke-linecap:butt;stroke-linejoin:miter;fill:none;flex-shrink:unset}#upgrader .coin svg,#upgrader .bigcoin svg{fill:initial}#upgrader button{display:inline-flex;justify-content:center;align-items:center}#upgrader .action{display:flex}#upgrader .presets button{min-width:0}#toolsPage h1{margin-bottom:10px}
 
@@ -457,7 +457,44 @@ main>.row{margin-bottom:18px}
 <div class="status" id="up-status" role="status" aria-live="polite"></div>
 </div>
 <button id="up-login" hidden style="width:100%;margin-top:12px">Увійти в акаунт</button><div class="note">Баланс спільний для всіх пристроїв твого акаунта • Без реальних грошей</div>
-</div></section>
+</div>
+<section id="roulette" hidden aria-label="Рулетка">
+<style>
+#roulette{background:#100f1e;color:#faf9ff;border-radius:16px;padding:18px;font:14px system-ui,sans-serif;box-sizing:border-box;color-scheme:dark}
+#roulette *{box-sizing:border-box}#roulette .rl-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1px solid #48425d;padding-bottom:16px}
+#roulette h2{margin:0;font-size:26px;letter-spacing:2px;font-weight:900}#roulette h2 span{color:#b092ff}
+#roulette .rl-wallet{display:flex;gap:6px;flex-wrap:wrap}#roulette button{font:inherit;color:#faf9ff;background:#201d33;border:1px solid #48425d;border-radius:9px;cursor:pointer;padding:9px;justify-content:center}
+#roulette button:disabled{opacity:.45;cursor:not-allowed}#roulette .rl-money{display:flex;align-items:center;gap:7px;font-weight:750;font-variant-numeric:tabular-nums}
+#roulette .rl-money.active{border-color:#b092ff;background:#30254b}#roulette .rl-money svg{width:25px;height:25px;stroke:none;fill:initial;flex-shrink:0}
+#roulette .rl-game{display:grid;grid-template-columns:minmax(100px,1fr) minmax(210px,2.8fr) minmax(100px,1fr);align-items:center;gap:12px;padding:22px 0}
+#roulette .rl-panel{background:#19172a;border:1px solid #39334d;border-radius:12px;padding:12px;min-width:0}
+#roulette .rl-label{font-size:12px;color:#b0a8c5;font-weight:600}
+#roulette .rl-amount{font-size:28px;font-weight:800;margin:10px 0;max-width:100%;font-variant-numeric:tabular-nums}
+#roulette input{width:100%;accent-color:#b092ff}#roulette input[type=number]{border:1px solid #48425d;border-radius:8px;background:#100f1e;color:#fff;padding:6px}
+#roulette .rl-limits{display:flex;justify-content:space-between;color:#b0a8c5;font-size:10px}#roulette .rl-quick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+#roulette .rl-quick button{font-size:11px;padding:6px 3px}
+#roulette .rl-wheel{width:100%;max-width:490px;margin:auto;position:relative}#roulette canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 12px #0008)}
+#roulette .rl-choices{display:grid;gap:9px;margin-top:12px}#roulette .rl-choice{aspect-ratio:1;max-width:76px;width:100%;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px;border:2px solid #ffffff20}
+#roulette .rl-choice b{font-size:20px}#roulette .rl-choice small{font-size:10px}#roulette .rl-choice.active{outline:2px solid #e3bd7b;outline-offset:2px}
+#roulette .red{background:linear-gradient(140deg,#d63c42,#8c151f)}#roulette .black{background:linear-gradient(140deg,#37383c,#08090b)}#roulette .green{background:linear-gradient(140deg,#23975b,#07522d)}
+#roulette .rl-bottom{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;align-items:center}#roulette .rl-stat{background:#19172a;border:1px solid #39334d;padding:13px;border-radius:11px}
+#roulette .rl-stat:last-child{text-align:right}#roulette .rl-stat b{font-size:24px;display:block;margin-top:5px;overflow-wrap:anywhere}
+#roulette #rl-play{width:100%;padding:15px 5px;background:linear-gradient(180deg,#ffda4a,#e4ad26);color:#21190a;border-color:#ffdf6d;font-size:15px;font-weight:900}
+#roulette #rl-status{min-height:42px;text-align:center;display:flex;align-items:center;justify-content:center;margin:12px 0;font-size:13px;color:#b0a8c5}
+#roulette .rl-foot{border-top:1px solid #48425d;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#b0a8c5;font-size:11px}
+@media(max-width:560px){#roulette{padding:12px}#roulette .rl-game{grid-template-columns:1fr 1fr;gap:10px;padding:15px 0}#roulette .rl-wheel{grid-column:1/-1;grid-row:1;max-width:340px}#roulette .rl-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#roulette .rl-choice b{font-size:14px}#roulette .rl-choice small{font-size:8px}#roulette .rl-panel{padding:8px}#roulette .rl-amount{font-size:22px}#roulette .rl-bottom{gap:5px}#roulette .rl-stat{padding:8px}#roulette .rl-stat b{font-size:18px}#roulette #rl-play{font-size:12px}}
+</style>
+<div class="rl-head"><h2>РУЛЕТКА<span>.</span></h2><div class="rl-wallet" id="rl-wallet"></div></div>
+<div class="rl-game">
+<div class="rl-panel"><div class="rl-label">Поставити:</div><input class="rl-amount" id="rl-amount" type="number" min="1" step="1" aria-label="Сума ставки"><input id="rl-stake" type="range" min="1" max="100" value="10" aria-label="Повзунок ставки"><div class="rl-limits"><span>1</span><span id="rl-max">0</span></div><div class="rl-quick"><button id="rl-half">50%</button><button id="rl-all">МАКС</button></div></div>
+<div class="rl-wheel"><canvas id="rl-wheel" width="720" height="720" aria-label="Колесо європейської рулетки"></canvas></div>
+<div class="rl-panel"><div class="rl-label">На:</div><div class="rl-choices"><button class="rl-choice red active" data-rl-color="red" aria-label="Червоне"><b>×2</b><small>Червоне</small></button><button class="rl-choice black" data-rl-color="black" aria-label="Чорне"><b>×2</b><small>Чорне</small></button><button class="rl-choice green" data-rl-color="green" aria-label="Зелене"><b>×36</b><small>Зелене</small></button></div></div>
+</div>
+<div class="rl-bottom"><div class="rl-stat"><div class="rl-label">Виграно (чистий прибуток)</div><b id="rl-won" style="color:#92efc1">0</b></div><button id="rl-play">КРУТИТИ</button><div class="rl-stat"><div class="rl-label">Програно</div><b id="rl-lost" style="color:#ff8298">0</b></div></div>
+<div id="rl-status" role="status" aria-live="polite">Обери валюту, ставку та колір</div>
+<div class="rl-foot"><span>37 секторів • лише ігрові бали акаунта • без реальних грошей</span><button id="rl-refresh">↻ Оновити баланс</button><button id="rl-login" hidden>Увійти в акаунт</button></div>
+</section>
+</section>
 <dialog id="pop" aria-labelledby="popTitle"><div class="row"><h3 id="popTitle"></h3><button class="square" id="close" data-icon="close" aria-label="Закрити"></button></div><div id="details"></div></dialog>
 <section id="player" aria-label="Гра" hidden><div class="pbar"><button id="back" data-icon="back" aria-label="До колекції"><span>До колекції</span></button><b id="now"></b><label class="volumeBox"><span id="volIcon"></span><input type="range" min="0" max="100" step="1" id="loud" aria-label="Гучність гри"><span id="percent"></span></label><div class="pTools"><button id="wallet"></button><button id="menu" aria-label="Меню гри" title="Меню гри" class="square" data-icon="menu"></button><button id="expand" aria-label="На весь екран" title="На весь екран" class="square" data-icon="expand"></button></div></div><div id="mount"></div><div id="dayToast" role="status" hidden></div></section>
 <script>
@@ -585,7 +622,7 @@ function reflect(){
  account.querySelector('span').textContent=cloud?'Профіль':'Увійти';
  account.classList.toggle('online',!!cloud);
  frame?.refreshWallet();if(!frame)render();
- if(!$("toolsPage").hidden)upgradeUI.draw();
+ if(!$("toolsPage").hidden){upgradeUI.draw();rouletteUI.draw();}
  if(pop.open&&$('syncState'))$('syncState').textContent=notice
 }
 async function syncNow(){
@@ -3056,13 +3093,112 @@ const upgradeUI=(()=>{
  };
  return {draw,refresh:async()=>{if(!cloud||spinning)return;await fresh();draw()}};
 })();
+// Roulette shares the server-authoritative wallet with Upgrader and the shop.
+const rouletteUI=(()=>{
+ const root=$('roulette'),u=id=>root.querySelector('#rl-'+id);
+ const order=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+ const red=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]), col=n=>n===0?'green':red.has(n)?'red':'black';
+ const labels={red:'Червоне',black:'Чорне',green:'Зелене'},fmt=n=>n.toLocaleString('uk-UA');
+ const tau=Math.PI*2,step=tau/37, ctx=u('wheel').getContext('2d');
+ let currency=1,stake=10,choice='red',spinning=false,angle=0,ball=null,stats={won:[0,0,0],lost:[0,0,0]},ownerSeen='',loadingStats=false;
+ const pendingMemory=new Map(),key=o=>'lm.roulette.pending.'+o;
+ function pending(){if(!userId)return null;try{const x=JSON.parse(localStorage.getItem(key(userId))||'null');if(x?.owner===userId&&x.request&&[1,2,3].includes(x.currency)&&Number.isSafeInteger(x.stake)&&labels[x.choice])return x}catch{}return pendingMemory.get(userId)||null}
+ function keep(owner,x){if(x)pendingMemory.set(owner,x);else pendingMemory.delete(owner);try{if(x)localStorage.setItem(key(owner),JSON.stringify(x));else localStorage.removeItem(key(owner))}catch{}}
+ function status(t,c=''){u('status').textContent=t;u('status').style.color=c}
+ function ring(r,fill){ctx.beginPath();ctx.arc(360,360,r,0,tau);ctx.fillStyle=fill;ctx.fill()}
+ function radial(r,stops){const g=ctx.createRadialGradient(360,360,0,360,360,r);for(const [p,c] of stops)g.addColorStop(p,c);return g}
+ function wheel(){
+  ctx.clearRect(0,0,720,720);
+  ring(351,radial(351,[[0,'#402313'],[.85,'#402313'],[.89,'#a27143'],[.94,'#75452a'],[.98,'#b88c55'],[1,'#302016']]));
+  for(let i=0;i<28;i++){ctx.beginPath();ctx.arc(360,360,314+i*1.18,0,tau);ctx.strokeStyle=i%3===0?'#f3c78a25':'#1e100c35';ctx.lineWidth=.9;ctx.stroke()}
+  ring(313,radial(313,[[0,'#181719'],[.91,'#181719'],[.94,'#aa8243'],[.97,'#f0d59b'],[1,'#6e4b24']]));ring(298,'#141416');
+  ctx.save();ctx.translate(360,360);ctx.rotate(angle);
+  for(let i=0;i<37;i++){
+   const n=order[i],a=-Math.PI/2+i*step,b=a-step/2,e=a+step/2,c=col(n);
+   ctx.beginPath();ctx.arc(0,0,284,b,e);ctx.arc(0,0,204,e,b,true);ctx.closePath();
+   const g=ctx.createRadialGradient(0,0,204,0,0,284);g.addColorStop(0,c==='red'?'#7c1420':c==='green'?'#075e39':'#09090b');g.addColorStop(1,c==='red'?'#d13540':c==='green'?'#269b61':'#35363a');ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#d2b77b';ctx.lineWidth=1.6;ctx.stroke();
+   ctx.save();ctx.rotate(a+Math.PI/2);ctx.fillStyle='#fff9e9';ctx.font='bold 23px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n,0,-252);ctx.restore();
+   ctx.beginPath();ctx.arc(0,0,203,b,e);ctx.arc(0,0,179,e,b,true);ctx.closePath();ctx.fillStyle=c==='red'?'#65131b':c==='green'?'#0c5030':'#1b1b1e';ctx.fill();ctx.strokeStyle='#aa8950';ctx.stroke();
+  }
+  ctx.restore();
+  ring(178,radial(178,[[0,'#30231a'],[.7,'#62422a'],[.91,'#9d744a'],[.97,'#3a2418'],[1,'#d2ae71']]));ring(165,radial(165,[[0,'#c99a5b'],[.35,'#8c6035'],[.78,'#493022'],[1,'#241b16']]));
+  for(let i=0;i<18;i++){ctx.beginPath();ctx.arc(360,360,76+i*4.8,0,tau);ctx.strokeStyle='#e4b16e12';ctx.stroke()}
+  ctx.save();ctx.translate(360,360);ctx.rotate(angle);
+  for(let i=0;i<4;i++){ctx.rotate(Math.PI/2);const g=ctx.createLinearGradient(-9,0,9,0);g.addColorStop(0,'#725024');g.addColorStop(.4,'#f6db9e');g.addColorStop(1,'#a47735');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(-7,-108);ctx.quadraticCurveTo(0,-125,7,-108);ctx.lineTo(12,0);ctx.closePath();ctx.fill()}ctx.restore();
+  ring(53,radial(53,[[0,'#fff0bc'],[.35,'#d7b26c'],[.75,'#98703b'],[.9,'#f1d497'],[1,'#60431f']]));ring(30,radial(30,[[0,'#fff2ce'],[.5,'#e2bd78'],[1,'#94703d']]));
+  ctx.beginPath();ctx.moveTo(346,13);ctx.lineTo(374,13);ctx.lineTo(360,42);ctx.closePath();ctx.fillStyle='#f5d59a';ctx.fill();ctx.strokeStyle='#65491f';ctx.lineWidth=2;ctx.stroke();
+  if(ball){const bx=360+Math.cos(ball.a)*ball.r,by=360+Math.sin(ball.a)*ball.r;ctx.save();ctx.shadowColor='#000';ctx.shadowBlur=7;ctx.beginPath();ctx.arc(bx,by,9,0,tau);const g=ctx.createRadialGradient(bx-3,by-4,1,bx,by,10);g.addColorStop(0,'#ffffff');g.addColorStop(.5,'#f1eee3');g.addColorStop(1,'#8e8a80');ctx.fillStyle=g;ctx.fill();ctx.restore()}
+ }
+ const maxStake=()=>cloud?Math.min(balance(currency),Math.floor(1000000000/(choice==='green'?36:2))):0;
+ function draw(){
+  if(ownerSeen!==userId){ownerSeen=userId;stats={won:[0,0,0],lost:[0,0,0]};if(!spinning){ball=null;angle=0;wheel();status('Обери валюту, ставку та колір')}if(cloud&&!root.hidden)setTimeout(loadStats,0)}
+  const bet=pending();if(bet&&!spinning){currency=bet.currency;choice=bet.choice;stake=bet.stake}
+  const max=maxStake(),locked=spinning||!!bet||!cloud||booting;
+  if(!spinning&&!bet)stake=max?Math.max(1,Math.min(max,Math.round(stake)||10)):0;
+  u('wallet').innerHTML=rewards.map(([name],i)=>'<button class="rl-money '+(currency===i+1?'active':'')+'" data-rl-currency="'+(i+1)+'" aria-label="'+name+': '+(cloud?balance(i+1):0)+'" '+(locked?'disabled':'')+'>'+jewel(i+1)+fmt(cloud?balance(i+1):0)+'</button>').join('');
+  for(const id of ['stake','amount']){u(id).min=max?1:0;u(id).max=max;u(id).value=stake;u(id).disabled=locked||!max}
+  u('max').textContent=fmt(max);u('half').disabled=u('all').disabled=locked||!max;
+  root.querySelectorAll('[data-rl-color]').forEach(b=>{b.classList.toggle('active',b.dataset.rlColor===choice);b.disabled=locked});
+  u('won').textContent=fmt(stats.won[currency-1]);u('lost').textContent=fmt(stats.lost[currency-1]);
+  u('login').hidden=!!cloud||booting;u('refresh').disabled=spinning||booting;
+  u('play').disabled=spinning||booting||!cloud||(!bet&&!max);
+  u('play').textContent=spinning?'ОБЕРТАННЯ…':!cloud?'УВІЙДИ В АКАУНТ':bet?'ПЕРЕВІРИТИ РЕЗУЛЬТАТ':max?'КРУТИТИ':'НЕДОСТАТНЬО БАЛІВ';
+ }
+ const editable=()=>!spinning&&!pending()&&!!cloud&&!booting;
+ root.addEventListener('click',e=>{if(!editable())return;const c=e.target.closest('[data-rl-currency]'),p=e.target.closest('[data-rl-color]');if(c){currency=Number(c.dataset.rlCurrency);draw()}if(p){choice=p.dataset.rlColor;draw()}});
+ u('amount').onchange=e=>{if(editable()){stake=Number(e.target.value);draw()}};
+ u('stake').oninput=e=>{if(editable()){stake=Number(e.target.value);draw()}};
+ u('half').onclick=()=>{if(editable()){stake=Math.max(1,Math.floor(maxStake()/2));draw()}};
+ u('all').onclick=()=>{if(editable()){stake=maxStake();draw()}};
+ u('login').onclick=()=>account.click();
+ async function fresh(){for(let i=0;i<30&&busy;i++)await new Promise(r=>setTimeout(r,100));return !busy&&await syncNow()}
+ async function loadStats(){if(!cloud||!client||loadingStats)return;const owner=userId;loadingStats=true;try{const {data,error}=await client.rpc('lm_roulette_stats');if(!error&&owner===userId&&data&&['won','lost'].every(k=>Array.isArray(data[k])&&data[k].length===3&&data[k].every(v=>Number.isSafeInteger(v)&&v>=0)))stats=data}catch{}finally{loadingStats=false;draw()}}
+ async function refresh(){if(!cloud||spinning)return false;const ok=await fresh();await loadStats();draw();return ok}
+ u('refresh').onclick=async()=>{if(!cloud){account.click();return}status('Оновлюю баланс…');status(await refresh()?'Баланс оновлено':'Не вдалося синхронізувати баланс')};
+ function animate(n){
+  const i=order.indexOf(n);const start=angle, target=start+tau*5+(((-i*step-start)%tau+tau)%tau);
+  const dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:3600;
+  if(!dur){angle=target%tau;ball={a:-Math.PI/2,r:191};wheel();return Promise.resolve()}
+  return new Promise(resolve=>{const t0=performance.now();function tick(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,4);angle=start+(target-start)*e;ball={a:-Math.PI/2-tau*3*(1-e),r:191+96*(1-e)};wheel();if(p<1)requestAnimationFrame(tick);else{angle=target%tau;wheel();resolve()}}requestAnimationFrame(tick)})
+ }
+ u('play').onclick=async()=>{
+  if(spinning||!cloud||booting||!client)return;const owner=userId;
+  let bet=pending();if(!bet&&!maxStake())return;
+  if(!bet){bet={owner,request:crypto.randomUUID(),currency,stake,choice};keep(owner,bet)}
+  spinning=true;draw();status('Перевіряю баланс…');
+  try{
+   if(!await fresh()||owner!==userId)throw Error('offline or account');
+   const {data,error}=await client.rpc('lm_roulette',{p_currency:bet.currency,p_stake:bet.stake,p_choice:bet.choice,p_request:bet.request});
+   if(error){if(['22023','28000','P0001'].includes(error.code)){keep(owner,null);status(error.code==='P0001'?'Недостатньо балів або збереження ще не готове.':'Не вдалося виконати обертання.','#ff8298');await fresh();return}throw error}
+   if(!data||!order.includes(data.number)||data.color!==col(data.number)||typeof data.win!=='boolean'||!Number.isSafeInteger(data.payout)||!data.upg||data.win!==(data.color===bet.choice))throw Error('invalid response');
+   if(owner!==userId)throw Error('account');
+   // Wallet already settled by server; persist locally immediately, animation only displays outcome.
+   cloud=mergeSave(cloud,{upg:data.upg});saveLocal();keep(owner,null);status('Обертання…');await animate(data.number);
+   if(owner!==userId)return;
+   status(labels[data.color]+' '+data.number+' · '+(data.win?'Виграно +'+fmt(data.payout-bet.stake):'Програно −'+fmt(bet.stake)),data.win?'#92efc1':'#ff8298');
+   await fresh();await loadStats();
+  } catch(e){if(owner===userId)status('З’єднання втрачено. Перевір результат, щоб не списати бали повторно.','#ffda4a')}
+  finally{spinning=false;draw();dashboard();upgradeUI.draw()}
+ };
+ wheel();
+ return {draw,refresh};
+})();
+
+let activeTool='upgrade';
+function selectTool(name){
+ activeTool=name;
+ $('upgrader').hidden=name!=='upgrade';$('roulette').hidden=name!=='roulette';
+ $('openUpgrade').classList.toggle('active',name==='upgrade');$('openRoulette').classList.toggle('active',name==='roulette');
+ $('openUpgrade').setAttribute('aria-pressed',String(name==='upgrade'));$('openRoulette').setAttribute('aria-pressed',String(name==='roulette'));
+ if(name==='upgrade'){upgradeUI.draw();upgradeUI.refresh()}else{rouletteUI.draw();rouletteUI.refresh()}
+}
 function showTools(){
  $('collectionPage').hidden=true;$('toolsPage').hidden=false;$('toolsNav').classList.add('active');
  $('all').classList.remove('active');$('fav').classList.remove('active');$('toolsNav').setAttribute('aria-pressed','true');
  try{history.replaceState(null,'','#tools')}catch{}
- upgradeUI.draw();upgradeUI.refresh();window.scrollTo(0,0)
+ selectTool(activeTool);window.scrollTo(0,0)
 }
-$('toolsNav').onclick=showTools;$('openUpgrade').onclick=()=>{$('upgrader').hidden=false;upgradeUI.draw()};
+$('toolsNav').onclick=showTools;$('openUpgrade').onclick=()=>selectTool('upgrade');$('openRoulette').onclick=()=>selectTool('roulette');
 
 render();
 if(location.hash==='#tools')showTools();
