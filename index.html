@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src https://oiejipbhiezcuxvkncpm.supabase.co; script-src https://cdn.jsdelivr.net/npm/ 'self' 'sha256-ZNWdk7nhrfsL2ZHKiIMijljMOEDr/4WpoJCgdOO/gaY=' 'sha256-NSjmbTGWzq0e0Rik+VLw8C6IiWe14C7prOiW6rRmKp4='">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src https://oiejipbhiezcuxvkncpm.supabase.co; script-src https://cdn.jsdelivr.net/npm/ 'self' 'sha256-k+rnjQ2E/4KE3a05Dco/neOaQwKV4JcaZmwcFNkIMas=' 'sha256-NSjmbTGWzq0e0Rik+VLw8C6IiWe14C7prOiW6rRmKp4='">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#100f1f">
 <title>LevaMcLovin — Колекція ігор</title>
@@ -364,10 +364,13 @@ main>.row{margin-bottom:18px}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+const ECONOMY=Object.freeze({chaseEvery:10,flightEvery:Object.freeze([20,100,250])});
+const rewardDue=(score,step)=>Number.isSafeInteger(score)&&score>0&&score%step===0;
+const rewardCount=(score,step)=>Math.floor(Math.max(0,score)/step);
 const games=[{
  id:'mobilizitsiia',title:'Потужна мобілізіція',kind:'Аркада',players:'1 гравець',score:'dnipro.best',audio:'dnipro.sound',tags:'мобілізація змійка потужна мобілізиція',
  desc:'Наздоганяй утікачів на березі Дніпра. Оминай межі поля та власну колону.',
- rules:'Заповни все поле на рівні 1, щоб відкрити скін «Маша». Обери рівень перед першим рухом. На рівні 1 люди стоять на місці, на рівні 2 біжать зі звичною швидкістю, а на рівні 3 випереджають героя на 20%. Перехоплюй їх на поворотах. Люди з’являються по одному. Кожен, кого ти наздоженеш, одягне військову форму й піде за тобою. За це ти отримаєш одне очко. Зіткнення з краєм поля або колоною завершує раунд.',
+ rules:'Заповни все поле на рівні 1, щоб відкрити скін «Маша». Обери рівень перед першим рухом. На рівні 1 люди стоять на місці, на рівні 2 біжать зі звичною швидкістю, а на рівні 3 випереджають героя на 20%. Перехоплюй їх на поворотах. Люди з’являються по одному. Кожен, кого ти наздоженеш, одягне військову форму й піде за тобою. За це ти отримаєш одне очко. За кожні 10 очок за раунд отримуєш одну одиницю валюти свого рівня. Зіткнення з краєм поля або колоною завершує раунд.',
  keys:[['Рівень','1 2 3'],['Рух','W A S D'],['Пауза','P'],['Спочатку','R'],['Звук','M']],
  touch:'Веди пальцем по полю або натискай стрілки. Під час повороту телефона гра стає на паузу.',
  open:openChase
@@ -375,7 +378,7 @@ const games=[{
 
  id:'airmail',title:'Дерусифікація',kind:'Аркада',players:'1 гравець',score:'night.best',audio:'night.sound',tags:'ніч москва лютий liutyi український дрон аркада політ знижено wb wildberries',
  desc:'Керуй дроном «Лютий» над нічною Москвою. Лети між вежами Wildberries і червоним пунктиром.',
- rules:'Після 5 секунд швидкість плавно зростає до 130% за хвилину. Одне натискання підкидає дрон «Лютий» угору. Між натисканнями він падає. Пролети крізь проміжок — дрон автоматично скине бомбу на вежу WB, а лічильник «Знижено» зросте на 1. Зачепиш пунктир — прилетить ракета. Удар об вежу або падіння теж завершують політ. За один політ отримуєш батончик за кожні 2 вежі, монету за кожні 10 і діамант за кожні 25. Нагороди додаються. Рекорди 10 і 25 відкривають нові кольори дрона.',
+ rules:'Після 5 секунд швидкість плавно зростає до 130% за хвилину. Одне натискання підкидає дрон «Лютий» угору. Між натисканнями він падає. Пролети крізь проміжок — дрон автоматично скине бомбу на вежу WB, а лічильник «Знижено» зросте на 1. Зачепиш пунктир — прилетить ракета. Удар об вежу або падіння теж завершують політ. За один політ отримуєш батончик за кожні 20 веж, монету за кожні 100 і діамант за кожні 250. Нагороди додаються. Рекорди 10 і 25 відкривають нові кольори дрона.',
  keys:[['Підкинути дрон','Пробіл W ↑'],['Пауза','P'],['Спочатку','R'],['Звук','M']],
  touch:'Торкайся ігрового поля для кожного підйому. Утримувати палець не потрібно.',
  open:openFlight
@@ -1196,7 +1199,7 @@ function openFlight(host,session){
   if(next==='fly'){root.focus({preventScroll:true});return}
   const home=next==='home',over=next==='over';
   panel.innerHTML='<div class="airCard"><div class="airKicker">'+(home?'МОСКВА  •  ДРОН «ЛЮТИЙ»':over?({rocket:'ВЛУЧАННЯ РАКЕТИ',tower:'ЗІТКНЕННЯ З WB',ground:'ПАДІННЯ'})[crash.kind]:'ПОЛІТ ПРИЗУПИНЕНО')+'</div><h2>'+(home?'Дерусифікація':over?'Знижено · '+points:'Пауза')+'</h2>'+
-   (home?'<p>Пролітай між червоним пунктиром і вежею WB. Бомба падає автоматично.</p><div class="flightRates"><span>2 вежі → '+jewel(1)+'</span><span>10 веж → '+jewel(2)+'</span><span>25 веж → '+jewel(3)+'</span></div><div class="hangar" aria-label="Колір дрона"></div>':
+   (home?'<p>Пролітай між червоним пунктиром і вежею WB. Бомба падає автоматично.</p><div class="flightRates"><span>'+ECONOMY.flightEvery[0]+' веж → '+jewel(1)+'</span><span>'+ECONOMY.flightEvery[1]+' веж → '+jewel(2)+'</span><span>'+ECONOMY.flightEvery[2]+' веж → '+jewel(3)+'</span></div><div class="hangar" aria-label="Колір дрона"></div>':
     '<div class="flightPay">'+jewel(1)+' +'+bars+' &nbsp; '+jewel(2)+' +'+earned+' &nbsp; '+jewel(3)+' +'+bonus+'</div><p>Рекорд · '+best()+'</p>')+
    '<button class="play" id="airStart">'+ico('play')+(home?'Злетіти':over?'Ще раз':'Продовжити')+'</button>'+
    (home?'<small>Тап, клік або пробіл — один підйом. Між натисканнями дрон падає.</small>':'<button class="airHome">До ангара</button>')+'</div>';
@@ -1253,12 +1256,12 @@ function openFlight(host,session){
   g.passed=true;points++;
   let old=best();session.record(points,2);
   const gains=[0,0,0];let label='';
-  if(points%2===0){put('dnipro.wallet.1',balance(1)+1);bars++;gains[0]++}
-  if(points%10===0){put('dnipro.wallet.2',balance(2)+1);earned++;gains[1]++}
-  if(points%25===0){put('dnipro.wallet.3',balance(3)+1);bonus++;gains[2]++}
+  if(rewardDue(points,ECONOMY.flightEvery[0])){put('dnipro.wallet.1',balance(1)+1);bars++;gains[0]++}
+  if(rewardDue(points,ECONOMY.flightEvery[1])){put('dnipro.wallet.2',balance(2)+1);earned++;gains[1]++}
+  if(rewardDue(points,ECONOMY.flightEvery[2])){put('dnipro.wallet.3',balance(3)+1);bonus++;gains[2]++}
   if(dailyScore(1,points)){earned+=5;gains[1]+=5;label='Завдання дня'}
   if((points===10||points===25)&&old<points)label='Відкрито колір «'+(points===10?'М’ята':'Малина')+'»';
-  if(gains.some(Boolean))notify(gains,label);
+  if(gains.some(Boolean)||label)notify(gains,label);
   tone(720);tone(1020,.14,.07);hud()
  }
  function boom(){
@@ -2361,7 +2364,7 @@ function tick(){
   // The new uniform appears directly behind the leader, retaining this runner's face.
   g.team.push({...old[0],trail:g.dir,face:h.face,v:g.runner.v},...old.slice(1));
   g.from=[old[0],g.runner,...old.slice(1)];
-  g.hit={...h};g.flash=.78;g.hold=.25;g.score++;dailyScore(0,g.score);put('dnipro.wallet.'+level,balance(level)+1);wallet(level);
+  g.hit={...h};g.flash=.78;g.hold=.25;g.score++;dailyScore(0,g.score);if(rewardDue(g.score,ECONOMY.chaseEvery))put('dnipro.wallet.'+level,balance(level)+1);wallet(level);
   g.runner=null;g.prev=null;
   if(g.score>best){best=g.score;g.fresh=true;session.record(best,level)}
   say.textContent='Мобілізовано '+g.score;speak(1);
@@ -2426,7 +2429,7 @@ function renderPark(t){
    let ang=i*7.26,r=unit*(.25+v*1.45);
    sparkle(a+cos(ang)*r,b+sin(ang)*r-v*5,round((1-v)*4),i%2?'#fffedc':'#ffdc35')
   }
-  let by=max(60,b-unit*(.8+v));pattern(round(a)+13,round(by)+1,rewards[level-1][1],rewards[level-1][2]);print('+1',a+1,by+2,2,INK,'center',1,1);print('+1',a,by,2,'#fff477','center',1,1)
+  if(rewardDue(g.score,ECONOMY.chaseEvery)){let by=max(60,b-unit*(.8+v));pattern(round(a)+13,round(by)+1,rewards[level-1][1],rewards[level-1][2]);print('+1',a+1,by+2,2,INK,'center',1,1);print('+1',a,by,2,'#fff477','center',1,1)}
  }
  c.restore();
 }
@@ -2687,7 +2690,7 @@ function overlay(t){
   else print('РАУНД ЗУПИНЕНО',W/2,y+51,1,'#b4d4ff');
   let result='МОБІЛІЗОВАНО '+board.score;
   print(result,W/2,y+71,W>=205&&board.score<100?2:1,'#9cffb3','center',1,W>=205&&board.score<100?0:1);
-  pattern(round(W/2)-19,y+84+(W>=205?4:0),rewards[level-1][1],rewards[level-1][2]);print('+'+board.score,W/2-3,y+87+(W>=205?4:0),1,WHITE,'left');
+  pattern(round(W/2)-19,y+84+(W>=205?4:0),rewards[level-1][1],rewards[level-1][2]);print('+'+rewardCount(board.score,ECONOMY.chaseEvery),W/2-3,y+87+(W>=205?4:0),1,WHITE,'left');
   print('РІВЕНЬ '+level+' · '+(lost&&board.fresh?'РЕКОРД!':'РЕКОРД '+best),W/2,y+103,1,GOLD);
   playButton(y+139,lost?'ЩЕ РАЗ':'ДАЛІ',lost?()=>start():pause,!lost);
   smallButton('return',y+178,'У МЕНЮ',home);
