@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src https://oiejipbhiezcuxvkncpm.supabase.co; script-src https://cdn.jsdelivr.net/npm/ 'self' 'sha256-lnzvah6KJzRVf4m0LItis1umKKCxonKYEYYp2rVwQfA=' 'sha256-NSjmbTGWzq0e0Rik+VLw8C6IiWe14C7prOiW6rRmKp4='">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src https://oiejipbhiezcuxvkncpm.supabase.co; script-src https://cdn.jsdelivr.net/npm/ 'self' 'sha256-ZNWdk7nhrfsL2ZHKiIMijljMOEDr/4WpoJCgdOO/gaY=' 'sha256-NSjmbTGWzq0e0Rik+VLw8C6IiWe14C7prOiW6rRmKp4='">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#100f1f">
 <title>LevaMcLovin — Колекція ігор</title>
@@ -375,7 +375,7 @@ const games=[{
 
  id:'airmail',title:'Дерусифікація',kind:'Аркада',players:'1 гравець',score:'night.best',audio:'night.sound',tags:'ніч москва лютий liutyi український дрон аркада політ знижено wb wildberries',
  desc:'Керуй дроном «Лютий» над нічною Москвою. Лети між вежами Wildberries і червоним пунктиром.',
- rules:'Одне натискання підкидає дрон «Лютий» угору. Між натисканнями він падає. Пролети крізь проміжок — дрон автоматично скине бомбу на вежу WB, а лічильник «Знижено» зросте на 1. Зачепиш пунктир — прилетить ракета. Удар об вежу або падіння теж завершують політ. За один політ отримуєш батончик за кожні 2 вежі, монету за кожні 10 і діамант за кожні 25. Нагороди додаються. Рекорди 10 і 25 відкривають нові кольори дрона.',
+ rules:'Після 5 секунд швидкість плавно зростає до 130% за хвилину. Одне натискання підкидає дрон «Лютий» угору. Між натисканнями він падає. Пролети крізь проміжок — дрон автоматично скине бомбу на вежу WB, а лічильник «Знижено» зросте на 1. Зачепиш пунктир — прилетить ракета. Удар об вежу або падіння теж завершують політ. За один політ отримуєш батончик за кожні 2 вежі, монету за кожні 10 і діамант за кожні 25. Нагороди додаються. Рекорди 10 і 25 відкривають нові кольори дрона.',
  keys:[['Підкинути дрон','Пробіл W ↑'],['Пауза','P'],['Спочатку','R'],['Звук','M']],
  touch:'Торкайся ігрового поля для кожного підйому. Утримувати палець не потрібно.',
  open:openFlight
@@ -1236,7 +1236,12 @@ function openFlight(host,session){
  }
  const speed=()=>Math.max(118,Math.min(w*.38,189));
  // Fixed world positions, shared scrolling camera.
- const center=g=>x+(g.at-t)*speed();
+ // Integrate the speed multiplier so gates never jump as the drone accelerates.
+ const travelled=seconds=>{
+  const ramp=clamp(seconds-5,0,60);
+  return seconds+.0025*ramp*ramp+.30*Math.max(0,seconds-65)
+ };
+ const center=g=>x+(g.at-travelled(t))*speed();
  const half=21;
  function addGate(){
   let last=items[items.length-1],level=last?last.level+1:0;
@@ -1326,13 +1331,13 @@ function openFlight(host,session){
     a.missile(x+dxFly+dx*left,py+dy*left,Math.atan2(-dy,-dx),extra)
    }
   }else{
-   a.blast(x+dxFly-(extra-crash.delay)*speed(),py,extra-crash.delay,1.35)
+   a.blast(x+dxFly-(travelled(t)-travelled(t-extra+crash.delay))*speed(),py,extra-crash.delay,1.35)
   }
  }
  function animate(now){
   if(ended)return;
   let dt=prev?clamp((now-prev)/1000,0,.08):0;prev=now;
-  if(mode==='fly'||mode==='home'||mode==='crash'){skyTime+=dt;skyAge+=dt}
+  if(mode==='fly'||mode==='home'||mode==='crash'){skyTime+=mode==="home"?dt:travelled(t+dt)-travelled(t);skyAge+=dt}
   if(skyAge>.066){bg.sky(w,h,skyTime);skyAge=0}
   while(dt>0&&(mode==='fly'||mode==='crash')){let u=Math.min(dt,.008);step(u);dt-=u}
   c.drawImage(scenery,0,0);
