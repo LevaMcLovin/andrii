@@ -1,0 +1,344 @@
+/* Header and collection */
+header{background:#111120eb;border-bottom:1px solid #2a293e;padding-top:env(safe-area-inset-top)}
+.bar,.brand,.tabs,.tools,#pocket,#pocket span,.shelfHead,#missions,.search,
+.card .meta,.card .tag,.actions,.cardHeading,.record,.featureStatus,footer{
+  display:flex;align-items:center;
+}
+.bar{height:78px;gap:clamp(21px,3.2vw,54px)}
+.brand{gap:10px;flex:none;letter-spacing:-.055em;font-size:24px;font-weight:800;line-height:1.2}
+.brand svg{width:37px;height:33px;fill:var(--gold);filter:drop-shadow(0 2px #a85c29)}
+#brandName{color:#faf8ff}
+#brandName span{color:var(--gold)}
+.tabs{height:100%;gap:clamp(16px,2vw,30px);font-size:15px}
+.tabs button{
+  position:relative;height:100%;color:#bcb9d2;gap:8px;
+  letter-spacing:-.015em;white-space:nowrap;
+}
+.tabs svg{width:19px;height:19px}
+.tabs .active,#toolsNav.active{color:#fff}
+.tabs .active>svg{color:var(--gold)}
+.tabs .active::after{
+  position:absolute;content:'';bottom:-1px;left:0;right:0;height:3px;
+  border-radius:2px 2px 0 0;background:var(--gold);box-shadow:0 -2px 11px #ffda5538;
+}
+.tools{gap:12px;margin-left:auto;min-width:0}
+#pocket{min-height:44px;gap:13px;font-weight:800;margin-right:8px;min-width:0;flex-shrink:1}
+#pocket span{gap:5px;font-size:14px;white-space:nowrap;flex:none}
+#pocket svg{width:21px;height:21px}
+#account{min-height:44px;min-width:44px;padding:0 15px;border:1px solid #4c416d;background:#2c2548;color:#e3d8ff;border-radius:13px;font-size:15px;position:relative}
+#account span{max-width:108px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#account svg{width:19px;height:19px}
+#account.online{color:#b0ffdb;border-color:#336354;background:#1d3938}
+#account.syncWarning:after{content:"";position:absolute;right:-1px;top:-2px;width:10px;height:10px;border:2px solid var(--back);background:#ffc858;border-radius:50%}
+#account:disabled{opacity:.65;cursor:wait}
+#localNote{margin-bottom:18px;color:#ffdb88;line-height:1.5}
+#collectionPage{padding-top:clamp(25px,4.2vh,46px)}
+.shelfHead{margin-bottom:24px;gap:clamp(18px,2.3vw,34px)}
+.shelfHead h1{margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:11px}
+.shelfHead h1 svg{width:29px;height:29px;fill:var(--gold);stroke:none;align-self:flex-start}
+#missions{gap:clamp(13px,1.6vw,24px)}
+#missions button{min-height:44px;gap:7px;font-size:14px;color:#dedbec;white-space:nowrap;letter-spacing:-.01em}
+#missions b{padding:3px 7px;border-radius:7px;background:#29263f;color:#c9baff;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+#missions #achieve b{color:#95ebd5;background:#16343c}
+#daily svg{color:var(--lav)}
+#achieve svg{color:var(--mint)}
+#records svg,.record svg{color:var(--gold)}
+#finder{width:clamp(196px,20vw,248px)}
+#toggleSearch{display:none}
+.search{height:45px;padding:0 10px 0 14px;gap:10px;border-radius:13px;background:#19192c;border:1px solid #373650;color:#aaa9c5}
+.search input{border:none;outline:none;min-width:0;width:100%;background:none;color:white;font-size:15px;padding:0}
+.search input:focus-visible{outline:none}
+.search input::placeholder{color:#b1aecb}
+.search svg{width:19px;height:19px}
+.search kbd{font-size:12px;color:#bcb7d5;border-width:1px;border-color:#44415b;min-width:23px}
+.search:focus-within{border-color:#ad99ff;box-shadow:0 0 0 3px #8767ec26}
+.search #clear{width:36px;min-height:40px}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;outline:none}
+.card {
+  isolation:isolate;min-width:0;display:flex;flex-direction:column;
+  overflow:hidden;position:relative;border:1px solid #393751;
+  border-radius:var(--radius);background:var(--card);
+  box-shadow:0 10px 28px #0604162b;
+  transition:border-color .2s;
+}
+.scene {
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  image-rendering:pixelated;
+}
+.card .meta,.card .like,.featureStatus{position:absolute;z-index:1}
+.card .meta{top:18px;left:19px;gap:12px}
+.card .tag,.featureStatus {
+  background:#13132acd;color:#ece6ff;font-size:12px;
+  text-transform:uppercase;letter-spacing:.07em;font-weight:800;
+  border:1px solid #ffffff28;border-radius:9px;
+  padding:7px 11px;gap:7px;line-height:1.25;
+}
+.card .tag svg{width:17px;height:17px;stroke:none;fill:currentColor}
+.card .like{
+  top:15px;right:16px;width:44px;height:44px;min-width:44px;
+  color:white;border-radius:13px;border:1px solid #ebdbfc52;
+  background:#16132ac9;
+}
+.like svg{width:22px;height:22px}
+.like[aria-pressed=true]{color:#ff95ae;background:#4b233b;border-color:#da6083}
+.like[aria-pressed=true] svg{fill:currentColor}
+.card .copy{padding:22px 25px 26px;flex:1;display:flex;flex-direction:column}
+.cardHeading{gap:12px;justify-content:space-between}
+.card .copy p{margin:11px 0 21px;color:#cccbdf;line-height:1.53;font-size:16px}
+.actions{margin-top:auto;gap:20px}
+.how{
+  min-height:46px;gap:7px;white-space:nowrap;
+  color:#ded6fb;font-size:15px;
+}
+.how svg{width:18px;height:18px}
+.arcade .scene{aspect-ratio:2.27/1}
+.arcade .play{flex:1}
+.arcade .actions{gap:24px}
+.record{gap:7px;font-size:17px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.record svg{width:19px;height:19px}
+.featured{grid-column:1/-1;border-color:#575080;justify-content:center;min-height:clamp(324px,29vw,380px);background:#181939}
+.featured .scene{position:absolute;inset:0;background-position:70% center;z-index:-1}
+.featured .meta{position:static;margin:34px 0 0 clamp(28px,3.8vw,52px)}
+.featured .tag{background:#542d63;color:#ffdaea;border-color:#b15a93}
+.featured .tag svg{fill:currentColor;stroke:currentColor;width:16px;height:16px}
+.kind{color:#e2ddf7;font-size:14px;font-weight:700}
+.featured .copy{width:46%;padding:20px 0 38px clamp(28px,3.8vw,52px);flex:0}
+.pixelLogo{display:block;width:clamp(225px,20.3vw,278px);height:auto;image-rendering:pixelated;filter:drop-shadow(0 4px 0 #100f2c80)}
+.featured .copy p{font-size:clamp(16px,1.4vw,18px);margin:17px 0 24px;max-width:376px;color:#efecff;text-shadow:0 1px #171530}
+.featured .play{min-width:169px;font-size:18px;min-height:49px}
+.featured .like{top:20px;right:20px}
+.featureStatus {
+  right:20px;bottom:18px;background:#12132ad9;letter-spacing:0;
+  text-transform:none;font-weight:700;font-size:13px;padding:8px 12px;
+}
+.featureStatus svg{width:16px;height:16px;color:var(--gold)}
+.featured .how{color:#f1ebff}
+.empty{
+  grid-column:1/-1;padding:clamp(45px,8vw,94px) 19px;text-align:center;
+  border:1px dashed #4f4b66;border-radius:var(--radius);background:#1b192c88;
+}
+.empty>svg{margin:0 auto 18px;width:37px;height:37px;color:var(--lav)}
+.empty p{color:var(--dim);margin:9px 0 20px}
+.empty button{min-height:44px;color:var(--gold)}
+footer.wrap{font-size:13px;color:#9997b7;justify-content:space-between;padding:25px 0 calc(30px + env(safe-area-inset-bottom));margin-top:auto}
+footer button{min-height:44px;color:#c5bfdd}
+footer button svg{height:16px;width:16px}
+@media(hover:hover){
+  .tabs button:hover,#missions button:hover,.how:hover{color:var(--gold)}
+  .like:hover{color:#ff95ae;background:#4b233b}
+  .arcade:hover{border-color:#6e6796}
+  #account:hover{color:white;border-color:#9f90d4}
+}
+
+@media(max-width:1200px){
+  .bar{gap:24px}
+  .brand{font-size:22px;gap:8px}
+  .brand svg{width:34px;height:30px}
+  .tabs{gap:17px;font-size:14px}
+  .tabs button{gap:6px}
+  .tools{gap:9px}
+  #pocket{gap:9px;margin-right:0}
+  #pocket span{font-size:13px;gap:3px}
+  #pocket svg{width:19px;height:19px}
+  #account{padding:0 10px}
+  #account span{max-width:69px}
+  .shelfHead{gap:20px}
+  #missions{gap:13px}
+  #missions button{gap:6px}
+  #missions svg{width:19px;height:19px}
+  #missions .wide{display:none}
+  .card .copy{padding-inline:22px}
+  .featured .copy{padding-left:34px}
+  .featured .meta{margin-left:34px}
+}
+@media(max-width:1080px){
+  #account span{display:none}
+  .bar{height:70px;gap:18px}
+  .tabs button{font-size:13px}
+  .tabs{gap:14px}
+  .tabs svg{width:18px;height:18px}
+  .shelfHead{gap:17px;margin-bottom:20px}
+  #missions b{padding:3px 5px}
+  .shelfHead h1 svg{width:22px;height:22px}
+  #finder{width:175px}
+  .search{gap:8px}
+  .search kbd{display:none}
+  .featured .scene{background-position:65% center}
+  .featured .copy{width:49%}
+  .featured .copy p{max-width:342px}
+  .featured .play{min-width:145px}
+  .arcade .scene{aspect-ratio:2/1}
+  .arcade .copy p{font-size:15px}
+  #list{gap:19px}
+}
+@media(max-width:980px){
+  .tabs svg{display:none}
+  .tabs{gap:16px}
+  .shelfHead{display:grid;grid-template-columns:1fr auto;gap:12px}
+  .shelfHead h1{font-size:30px}
+  #finder{width:245px;grid-column:2;grid-row:1}
+  #missions{grid-column:1/-1;grid-row:2;gap:24px}
+  #missions .wide{display:inline}
+  #missions button{min-height:40px}
+  #missions b{padding:3px 7px}
+  .featured .scene{background-position:68% center}
+  .featured .copy{padding:16px 0 30px 27px}
+  .featured .meta{margin:28px 0 0 27px}
+  .featured{min-height:308px}
+  .featured .copy p{margin:14px 0 20px;max-width:295px}
+  .pixelLogo{width:210px}
+  .cardHeading{gap:8px}
+  .arcade .actions,.actions{gap:14px}
+  .arcade .copy{padding:17px 17px 20px}
+  .arcade .copy h2{font-size:21px}
+  .how{font-size:14px}
+  .record{font-size:15px;gap:4px}
+  .record svg{width:17px;height:17px}
+}
+@media(max-width:860px){
+  footer.wrap{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .tabs{
+    position:fixed;bottom:0;left:0;right:0;z-index:4;
+    background:#141426;border-top:1px solid #343151;
+    box-shadow:0 -6px 22px #07071a45;display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+    height:calc(65px + env(safe-area-inset-bottom));
+    padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .tabs button{height:100%;gap:4px;flex-direction:column;font-size:12px}
+  .tabs button svg{display:block;width:21px;height:21px}
+  .tabs .active::after{top:-1px;bottom:auto;left:22%;right:22%;border-radius:0 0 3px 3px}
+  .tabs .active,#toolsNav.active{color:var(--gold)}
+  .tools{gap:12px}
+  #account span{display:inline;max-width:110px}
+  #account{padding:0 15px}
+  #pocket{margin-right:12px;gap:16px}
+  #pocket span{font-size:15px}
+  #pocket svg{width:22px;height:22px}
+  #list{gap:16px}
+  .featured .scene{background-position:71% center}
+  .featured .scene:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#181739d4,#18173973 35%,transparent 64%)}
+  .featured .like{right:14px;top:13px}
+  .featureStatus{font-size:12px;right:14px;bottom:14px}
+  .card .copy h2{font-size:20px}
+  .arcade .copy p{line-height:1.43}
+}
+@media(max-width:720px){
+  .bar{height:66px}
+  .brand{gap:7px;font-size:21px}
+  .brand svg{width:32px;height:29px}
+  #account span{display:none}
+  #account{padding:0}
+  .tools{gap:8px}
+  #pocket{gap:11px;margin-right:4px}
+  #pocket span{font-size:13px}
+  #pocket svg{width:19px;height:19px}
+  #collectionPage{padding-top:18px}
+  .shelfHead{gap:9px;margin-bottom:15px}
+  .shelfHead h1{font-size:27px}
+  #missions{gap:15px}
+  #missions button{font-size:13px;min-height:44px}
+  #missions b{font-size:12px}
+  #finder{width:185px}
+  .search input{font-size:16px}
+  #list{grid-template-columns:1fr}
+  .featured .scene{background-position:75% center}
+  .featured .copy{padding:14px 0 24px 20px;width:58%}
+  .featured .meta{margin:22px 0 0 20px}
+  .featured .how{font-size:13px;gap:5px}
+  .featured .play{font-size:16px;padding:10px 15px;min-width:122px}
+  .featured .copy p{font-size:15px;margin:12px 0 16px;max-width:255px}
+  .featured{min-height:288px}
+  .featureStatus{bottom:12px;right:12px;font-size:11px}
+  .kind{font-size:13px}
+  .arcade .copy{padding:19px 20px 22px}
+  .card .copy h2{font-size:clamp(21px,4vw,25px)}
+  .card .like{top:12px;right:12px}
+  .arcade .meta{left:13px;top:13px}
+  .card .tag{font-size:11px;padding:6px 9px}
+  .record{font-size:16px;gap:6px}
+  .arcade .copy p{margin:9px 0 16px}
+  .arcade .actions{gap:21px}
+  .arcade .scene{aspect-ratio:2.08}
+  .tabs button{font-size:11px}
+  .pixelLogo{width:186px}
+}
+@media(max-width:560px){
+  .bar{height:64px;gap:8px}
+  #pocket{position:absolute;z-index:2;top:calc(71px + env(safe-area-inset-top));right:var(--edge);gap:11px;margin:0}
+  #pocket span{font-size:12px}
+  #pocket svg{width:18px;height:18px}
+  body:has(#toolsPage:not([hidden])) #pocket{display:none}
+  #account span{display:inline;max-width:100px;font-size:14px}
+  #account{padding:0 12px}
+  #collectionPage{padding-top:12px}
+  .shelfHead{gap:6px 0;margin-bottom:12px;position:relative}
+  .shelfHead h1{min-height:37px;font-size:23px;gap:7px;grid-column:1/-1;width:max-content;pointer-events:none}
+  .shelfHead h1 svg{align-self:center;width:18px;height:18px}
+  #missions{display:flex;grid-column:1;justify-content:space-between;gap:8px;margin-right:10px}
+  #missions button{font-size:12px;gap:4px}
+  #missions b{font-size:11px;padding:2px 4px}
+  #missions svg{width:17px;height:17px}
+  #missions .wide{display:none}
+  #finder{width:44px;grid-row:2;grid-column:2}
+  #toggleSearch{display:flex;width:44px;height:44px;background:transparent;border-color:transparent}
+  #toggleSearch[aria-expanded=true]{color:var(--gold)}
+  #finder:not(.open) .search{display:none}
+  .shelfHead:has(.open){padding-bottom:54px}
+  #finder.open .search{position:absolute;left:0;right:0;bottom:0}
+  .featured{display:flex;flex-direction:column;justify-content:flex-start;min-height:0}
+  .featured .scene{position:relative;aspect-ratio:2.13;background-position:right center}
+  .featured .scene:after{background:linear-gradient(0deg,#191938,transparent 27%)}
+  .featured .meta{position:absolute;top:13px;left:13px;margin:0}
+  .kind{display:none}
+  .featured .copy{width:auto;padding:0 20px 21px;margin-top:-14px}
+  .featured .copy p{font-size:15px;max-width:100%;margin:12px 0 16px;color:#d9d7f0}
+  .pixelLogo{width:151px}
+  .featureStatus{position:static;order:3;display:none}
+  .featured .play,.arcade .play{flex:1;min-width:0;font-size:16px;min-height:46px}
+  .featured .actions,.arcade .actions{gap:20px}
+  .featured .how,.arcade .how{font-size:14px;gap:6px}
+  .featureStatus{display:flex;position:absolute;top:calc((100vw - var(--edge)*2 - 2px)/2.13 + 7px);right:15px;bottom:auto;background:none;border:0;padding:0;color:#d2cdeb;gap:5px;font-size:11px}
+  .featureStatus svg{width:14px;height:14px}
+  .record{gap:4px;font-size:14px}
+}
+@media(max-width:410px){
+  .shelfHead h1{font-size:21px}
+  #missions{gap:6px;margin-right:2px}
+  #missions button{gap:3px}
+  #missions b{font-size:10px;letter-spacing:-.01em}
+  #pocket{gap:7px}
+  #pocket span{gap:3px}
+  .brand{font-size:19px}
+  .brand svg{width:30px}
+  .card .copy h2{font-size:20px}
+  .arcade .copy,.featured .copy{padding-inline:16px}
+  .featured .copy p,.arcade .copy p{font-size:14px}
+  .pixelLogo{width:143px}
+  .featureStatus{right:12px}
+}
+@media(max-width:389px){
+  #missions #daily svg,#missions #achieve svg{display:none}
+}
+@media(max-width:365px){
+  #account span{display:none}
+  .shelfHead h1 svg{display:none}
+  #missions button{font-size:11px}
+  #missions b{font-size:10px;padding:2px 3px}
+  #pocket{gap:5px}
+  #pocket svg{width:15px;height:15px}
+  .shelfHead h1{font-size:19px}
+  .tabs button{font-size:10px}
+  .card .copy h2{font-size:18px}
+  .featured .actions,.arcade .actions{gap:13px}
+  .featureStatus{font-size:10px;gap:3px}
+  .featureStatus svg{width:13px}
+  .pixelLogo{width:126px}
+}
+@media(max-width:340px){#missions #records svg{display:none}}
+@media(max-height:480px) and (max-width:860px) and (orientation:landscape){
+  .tabs{height:calc(48px + env(safe-area-inset-bottom))}
+  .tabs button{flex-direction:row;font-size:12px;gap:7px}
+  .tabs button svg{width:18px;height:18px}
+  footer.wrap{padding-bottom:calc(55px + env(safe-area-inset-bottom))}
+}

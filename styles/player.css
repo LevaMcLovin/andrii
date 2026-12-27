@@ -1,0 +1,88 @@
+#player{position:fixed;inset:0;background:#0b0c23;z-index:5;display:flex;flex-direction:column}
+.pbar{min-height:58px;padding:8px 20px;border-bottom:1px solid #34304c;background:#17152a;justify-content:space-between;gap:10px}
+.pbar button{font-size:15px}.pbar b{text-align:center;font-size:16px}.pbar .square{width:37px;height:37px}
+html.playing,body.playing{overflow:hidden;overscroll-behavior:none}
+body.playing>main,body.playing>header,body.playing>#decor{display:none}
+#player{height:100%;height:100dvh;bottom:auto;box-sizing:border-box;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#mount{flex:1;position:relative;min-height:0;width:100%;touch-action:none;background:#101633}
+#game{position:absolute;inset:0;isolation:isolate;overflow:hidden;outline:none;touch-action:none}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none}
+#game button{display:block;position:absolute;background:transparent;padding:0;border:0;outline:0;touch-action:none;transition:none;transform:none;border-radius:4px}
+#game button:focus-visible{outline:2px solid white;outline-offset:1px}
+#readout{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.pbar b{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.pbar button{flex-shrink:0}
+#player:fullscreen{width:100%;height:100%}
+@media(pointer:coarse),(max-width:700px){
+ .pbar{min-height:48px;padding:3px 8px;gap:6px}
+ .pbar button span{display:none}
+ .pbar button,.pbar .square{min-width:44px;min-height:44px}
+ .pbar b{font-size:14px}.pbar .pTools{gap:6px}
+ .pbar button svg{width:23px;height:23px}
+ .keys{display:none}
+ .search input{font-size:16px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .wrap{width:calc(100% - 2 * max(18px,env(safe-area-inset-left),env(safe-area-inset-right)))}
+ .pbar{min-height:42px;padding:0 8px}.pbar button,.pbar .square{min-height:40px}
+ .tools span{display:none}
+}
+#shop svg,#wallet svg,#volIcon svg{width:21px;height:21px;flex:none}
+#shop svg{color:#baa3ff}
+#shop,#wallet,.volumeBox,#volIcon,.purse>div,.soon{display:flex;align-items:center;gap:8px}
+#wallet{background:#292745;color:white;border:1px solid #514775;border-radius:12px;padding:0 10px;height:37px;font-variant-numeric:tabular-nums}
+#wallet svg:last-child{color:#ccbaff;border-left:1px solid #56516f;padding-left:7px;width:26px}
+.volumeBox{color:#dad9f8;font-size:13px;font-variant-numeric:tabular-nums}
+#percent{width:36px;text-align:right}
+#loud{width:clamp(72px,10vw,150px);height:36px;cursor:pointer;accent-color:#b79aff;touch-action:none;margin:0}
+@media(max-width:920px){.tools span,.pbar #now{display:none}.pbar #back span{display:none}.pbar .pTools{margin-left:auto}.volumeBox{margin-right:auto}}
+@media(max-width:540px){.pbar .pTools,.volumeBox,#wallet{gap:4px}#wallet{padding:0 6px}#loud{width:clamp(60px,19vw,104px)}#volIcon svg{width:16px}#percent{font-size:11px;width:30px}.pbar{padding-inline:4px;gap:3px}.tools{gap:10px}}
+@media(max-width:395px){#percent{display:none}#wallet svg:last-child{width:20px;padding-left:4px}.pbar .pTools{gap:2px}#wallet{padding:0 4px;font-size:13px}.pbar .square,#back{min-width:36px!important;width:36px}}
+@media(max-width:340px){#volIcon{display:none}.pbar .pTools{margin-left:0}}
+#dayToast{position:absolute;top:16%;left:50%;transform:translateX(-50%);border-radius:12px;background:#19132cf2;font-weight:800;color:#ffdd54;padding:10px 14px;pointer-events:none;white-space:nowrap;z-index:7}
+/* Дерусифікація */
+#air,#air>canvas{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;touch-action:none;outline:0}
+#air{isolation:isolate;background:#151436;font-family:'Segoe UI',system-ui,sans-serif}
+#air>canvas{image-rendering:pixelated}
+.airHud{position:absolute;top:12px;left:4%;right:4%;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-weight:900;gap:10px}
+#airLife,#airPts,#airPause,#airNote,#airHint{background:#14132de6;border:1px solid #ad93ff66;color:white;border-radius:13px;text-align:center;line-height:1.2;box-shadow:0 3px #110b2870}
+#airLife{color:#ff577b;font-size:23px;letter-spacing:3px;padding:7px 10px}
+#airLife i{font-style:normal;color:#594461}
+#airPts{position:absolute;left:50%;transform:translateX(-50%);font-size:19px;padding:8px 15px;white-space:nowrap}
+#airPts b{color:#ffdc55}#airPts span{font-size:15px;color:#d3c9ff}#airPts small{margin-left:9px;color:#82ffe1}
+#airPause{pointer-events:auto;font-size:21px}
+#airPanel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#0d072642;padding:18px}
+.airCard{width:min(430px,100%);margin:auto;text-align:center;border:2px solid #ac96ff;border-radius:21px;background:linear-gradient(145deg,#2d2351f7,#14132cf7);box-shadow:0 8px #140d2a,0 22px 70px #100d36a6;padding:clamp(18px,3vw,32px)}
+.airKicker{font-size:12px;letter-spacing:.15em;color:#a6f6ff;font-weight:800}
+.airCard h2{width:100%;color:#ffdb49;font-size:clamp(28px,5vw,43px);font-weight:900;letter-spacing:-.04em;margin:10px 0 16px}
+.airCard p,.airCard small{color:#ede9ff;font-size:16px;line-height:1.4;margin:10px 0}.airCard small{display:block;color:#c2b6e6;font-size:14px;margin:18px auto 0}
+.airCard .play{width:100%;margin:8px 0 4px;min-height:44px}
+.hangar{display:flex;gap:8px;justify-content:center;margin:16px 0 12px}
+.hangar button{display:grid;gap:2px;min-width:0;flex:1;border-radius:11px;padding:6px 4px;background:#342953;border:1px solid #5a4b82;font-size:12px}
+.hangar button[aria-pressed=true]{border-color:#ffdb49;background:#504061;color:#ffe889}
+.hangar canvas{width:100%;max-width:88px;image-rendering:pixelated}
+.hangar button:disabled{filter:grayscale(.7);opacity:.72;cursor:default}
+.airHome{display:block;margin:14px auto 0;min-height:36px}
+.flightPay{gap:7px;justify-content:center;font-size:20px;font-weight:800}
+.flightRates,.flightRates span{display:flex;justify-content:center;align-items:center;gap:5px}
+.flightRates{gap:12px;flex-wrap:wrap;color:#ffe6a1;font-size:14px;font-weight:700}
+.flightRates svg{width:19px;height:19px}
+@media(max-width:360px){.flightRates{font-size:12px;gap:7px}}
+#airHint,#airNote{pointer-events:none;position:absolute;left:50%;transform:translateX(-50%);padding:9px 14px;font-size:14px;white-space:nowrap}
+#airHint{bottom:4%}#airNote{top:18%;color:#ffda4a;font-weight:700}
+@media(max-height:510px){
+ #airPanel{padding:8px}.airCard{width:min(540px,100%);padding:10px 18px}.airKicker{display:none}
+ .airCard h2{font-size:25px;margin:3px auto}.airCard p,.airCard small{font-size:13px;margin:5px auto}
+ .hangar{margin:5px auto;max-width:275px}.hangar canvas{width:57px}.hangar button{padding:2px 4px}
+ .airCard .play{height:38px;min-height:38px;margin:4px auto}.airHud{top:4px}
+ #airLife,#airPts{padding:4px 9px;font-size:17px}
+}
+
+
+#airPts{position:static;transform:none;font-size:17px}#airPts b{margin-left:5px}#airPts span{margin-left:6px;font-size:13px}
+#air>canvas{touch-action:none;cursor:pointer}
+#airPanel{align-items:flex-start}
+#air .hangar button{justify-items:center}
+#air .airHome{color:#e6dcff}
+@media(max-width:375px){#airPts{font-size:15px;padding:8px}.airCard p{font-size:14px}}
+.airCard h2{font-size:clamp(24px,7vw,39px)}#airNote{max-width:94%;width:max-content;white-space:normal}.flightRates span{white-space:nowrap}.flightRates{gap:8px;font-size:13px}#airNote:not([hidden]),.airGain{display:flex;align-items:center;justify-content:center}#airNote{gap:5px 12px;flex-wrap:wrap}.airGain{gap:4px;font-size:18px}.airGain svg{width:24px;height:24px;flex:none}.airUnit{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
